@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insights | Deal Receipts</title>
+    <meta name="description" content="Patterns across 11 REIT mergers: which promises get reported after closing, which don't, and how the acquirers' stocks did.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Deal Receipts">
+    <meta property="og:title" content="What the receipts show | Deal Receipts">
+    <meta property="og:description" content="Patterns across 11 REIT mergers: which promises get reported after closing, which don't, and how the acquirers' stocks did.">
+    <meta property="og:url" content="https://ananyabindal.github.io/deal-receipts/insights.html">
+    <meta property="og:image" content="https://ananyabindal.github.io/deal-receipts/og-image-v3.png">
+    <meta property="og:image:width" content="2400">
+    <meta property="og:image:height" content="1260">
+    <meta property="og:image:alt" content="Deal Receipts: did REIT mergers keep their promises?">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+    <header class="hero hero-small">
+        <div class="wrap">
+            <nav class="nav">
+                <a class="brand" href="index.html">HOMEPAGE</a>
+                <span><a href="tracker.html">SCORECARD</a><a href="insights.html">INSIGHTS</a><a href="check.html">CHECK A DEAL</a><a href="about.html">HOW IT WORKS</a></span>
+            </nav>
+            <p class="eyebrow">INSIGHTS</p>
+            <h1>What the receipts show</h1>
+            <p class="hero-line" id="insight-intro"></p>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <h2>Promises, by type</h2>
+        <p class="sub">Every promise falls into one of two kinds. They behave very differently after closing.</p>
+        <div class="kind-cards" id="kind-cards"></div>
+
+        <h2>Stock performance since closing</h2>
+        <p class="sub" id="stock-summary"></p>
+
+        <h2>By sector</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Sector</th><th>Deals</th><th>Promises</th><th>Reported after closing</th><th>Median stock vs VNQ</th></tr>
+                </thead>
+                <tbody id="sector-rows"></tbody>
+            </table>
+        </div>
+
+        <h2>Every deal</h2>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr><th>Deal</th><th>Closed</th><th>Promises</th><th>Reported</th><th>Stock vs VNQ</th></tr>
+                </thead>
+                <tbody id="deal-rows"></tbody>
+            </table>
+        </div>
+
+        <section class="card caveat">
+            <h3>Read these as patterns, not statistics</h3>
+            <p>This is a small, hand-checked sample of public REIT-to-REIT mergers. Per-share results are proxies (reported FFO or AFFO growth, which also reflects the market and other acquisitions), and dollar targets count as reported only if a figure appears in the sources linked on each deal. <a href="about.html">Full method</a>.</p>
+            <button onclick="downloadCsv()">Download the data (CSV)</button>
+        </section>
+
+        <footer>Built by <a href="https://www.linkedin.com/in/ananya-bindal-451401256" target="_blank">Ananya Bindal</a>. Prices as of <span id="prices-asof"></span>. For research and learning only, not investment advice.</footer>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="data.js"></script>
+    <script src="data-more.js"></script>
+    <script src="live.js"></script>
+    <script src="stats.js"></script>
+    <script src="insights.js"></script>
+    <script src="glossary.js"></script>
+</body>
+</html>

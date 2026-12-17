@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How it works | Deal Receipts</title>
+    <meta name="description" content="How Deal Receipts records REIT merger promises and checks them against later filings, peers and the share price.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Deal Receipts">
+    <meta property="og:title" content="How it works | Deal Receipts">
+    <meta property="og:description" content="How Deal Receipts records REIT merger promises and checks them against later filings, peers and the share price.">
+    <meta property="og:url" content="https://ananyabindal.github.io/deal-receipts/about.html">
+    <meta property="og:image" content="https://ananyabindal.github.io/deal-receipts/og-image-v3.png">
+    <meta property="og:image:width" content="2400">
+    <meta property="og:image:height" content="1260">
+    <meta property="og:image:alt" content="Deal Receipts: did REIT mergers keep their promises?">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+    <header class="hero hero-small">
+        <div class="wrap">
+            <nav class="nav">
+                <a class="brand" href="index.html">HOMEPAGE</a>
+                <span><a href="tracker.html">SCORECARD</a><a href="insights.html">INSIGHTS</a><a href="check.html">CHECK A DEAL</a><a href="about.html">HOW IT WORKS</a></span>
+            </nav>
+
+            <p class="eyebrow">HOW IT WORKS</p>
+            <h1>The method</h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section class="card method">
+            <p>Every major REIT acquisition comes with promises at announcement. Deal Receipts records those promises from the company's own press release and checks them against what the company reported after closing.</p>
+            <h3>Verdicts</h3>
+            <ul>
+                <li><strong>Hit:</strong> the company reported a result for the merger itself, at or above the low end of the promised range</li>
+                <li><strong>Miss:</strong> the company reported a result for the merger itself, below the low end</li>
+                <li><strong>Hit, not merger-specific:</strong> the company's overall per-share growth cleared the promise, but no figure isolates the merger, so the market and other deals may explain it</li>
+                <li><strong>Not disclosed:</strong> no figure for this promise appears in the results sources checked</li>
+                <li><strong>Pending:</strong> not researched yet</li>
+            </ul>
+            <h3>Two kinds of promise</h3>
+            <ul>
+                <li><strong>Per-share targets</strong> (FFO, AFFO, accretion) are checked using a proxy: reported per-share growth in the first full year after closing. That growth also reflects the market and other acquisitions, so these are marked "not merger-specific": consistent with the promise, not proof the deal delivered it. Where possible, a peer REIT's growth is shown for comparison.</li>
+                <li><strong>Dollar targets</strong> (synergies, cost savings, value creation) count as reported only if a specific figure appears in the sources linked on the deal.</li>
+            </ul>
+            <h3>How deep each deal is checked</h3>
+            <p>The original three deals (Prologis + Duke, Realty Income + Spirit, Extra Space + Life Storage) were checked against results releases, annual reports, earnings calls and peers. The other deals use the first full-year results release after closing. A deeper check could find disclosures this one missed.</p>
+            <h3>Stock performance</h3>
+            <p>Price return from the closing date vs VNQ (Vanguard Real Estate ETF), with live prices. Dividends are excluded, which understates returns for high-yield REITs.</p>
+            <h3>AI features</h3>
+            <p>"Check a deal" and the import tool use Gemini to draft promises from SEC filings. AI can make mistakes, which is why every extracted promise shows the sentence it came from. Nothing AI-drafted enters the curated dataset without being checked by hand.</p>
+        </section>
+
+        <footer>Built by <a href="https://www.linkedin.com/in/ananya-bindal-451401256" target="_blank">Ananya Bindal</a>. For research and learning only, not investment advice.</footer>
+    </main>
+    <script src="glossary.js"></script>
+</body>
+</html>

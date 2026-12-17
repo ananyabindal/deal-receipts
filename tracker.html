@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The scorecard | Deal Receipts</title>
+    <meta name="description" content="Every promise from 11 REIT mergers, with what was promised, what was reported, and how the stock did since closing.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Deal Receipts">
+    <meta property="og:title" content="The scorecard | Deal Receipts">
+    <meta property="og:description" content="Every promise from 11 REIT mergers, with what was promised, what was reported, and how the stock did since closing.">
+    <meta property="og:url" content="https://ananyabindal.github.io/deal-receipts/tracker.html">
+    <meta property="og:image" content="https://ananyabindal.github.io/deal-receipts/og-image-v3.png">
+    <meta property="og:image:width" content="2400">
+    <meta property="og:image:height" content="1260">
+    <meta property="og:image:alt" content="Deal Receipts: did REIT mergers keep their promises?">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="favicon.svg" type="image/svg+xml">
+    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="home">
+    <header class="hero hero-small">
+        <div class="wrap">
+            <nav class="nav">
+                <a class="brand" href="index.html">HOMEPAGE</a>
+                <span><a href="tracker.html">SCORECARD</a><a href="insights.html">INSIGHTS</a><a href="check.html">CHECK A DEAL</a><a href="about.html">HOW IT WORKS</a></span>
+            </nav>
+
+            <p class="eyebrow">THE SCORECARD</p>
+            <h1>Promised vs delivered</h1>
+
+            <div class="picker">
+                <label for="deal-picker">Pick a deal</label>
+                <select id="deal-picker" onchange="showSelectedDeal()"></select>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+        <section id="new-deal-form" class="card">
+            <h2>Add a new deal</h2>
+
+            <div class="import">
+                <h3>Import from SEC filings</h3>
+                <p class="ai-note">AI-assisted: Gemini reads the press release and drafts the promises. AI can make mistakes, so check every number against the source before adding the deal.</p>
+
+                <label for="edgar-q">Search EDGAR for a merger press release</label>
+                <div class="search-row">
+                    <input type="text" id="edgar-q" placeholder="e.g. Duke Realty merger">
+                    <button onclick="searchEdgar()">Search</button>
+                </div>
+                <div id="edgar-results"></div>
+
+                <details>
+                    <summary>Or paste a press release</summary>
+                    <textarea id="paste-text" rows="8" placeholder="Paste the full announcement text here"></textarea>
+                    <button onclick="extractFromText()">Extract promises</button>
+                </details>
+
+                <p id="ai-status"></p>
+                <div id="extracted"></div>
+            </div>
+
+            <h3>Deal details</h3>
+
+            <label for="new-acquirer">Acquirer</label>
+            <input type="text" id="new-acquirer">
+
+            <label for="new-target">Target</label>
+            <input type="text" id="new-target">
+
+            <label for="new-ticker">Acquirer ticker (for automatic stock prices)</label>
+            <input type="text" id="new-ticker" placeholder="e.g. PLD">
+
+            <label for="new-announced">Announced</label>
+            <input type="text" id="new-announced" placeholder="e.g. June 13, 2022">
+
+            <label for="new-closed">Closed</label>
+            <input type="text" id="new-closed" placeholder="e.g. October 3, 2022">
+
+            <label for="new-value">Value and structure</label>
+            <input type="text" id="new-value" placeholder="e.g. $26B all-stock, incl. debt">
+
+            <label for="new-ratio">Exchange ratio</label>
+            <input type="text" id="new-ratio">
+
+            <label for="new-source">Source link</label>
+            <input type="text" id="new-source">
+
+            <button onclick="addDeal()">Add deal</button>
+            <button class="secondary" onclick="clearCustomDeals()">Clear my added deals</button>
+            <p id="add-deal-msg"></p>
+        </section>
+
+        <div id="deal-view">
+            <section id="deal-info"></section>
+
+            <div class="table-wrap">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Promise</th>
+                            <th>Target</th>
+                            <th>Actual</th>
+                            <th>Verdict</th>
+                            <th>Notes</th>
+                        </tr>
+                    </thead>
+                    <tbody id="promises"></tbody>
+                </table>
+            </div>
+
+            <p id="score"></p>
+
+            <details id="add-promise" class="card">
+                <summary>+ Add a promise to this deal</summary>
+
+                <label for="p-name">Promise</label>
+                <input type="text" id="p-name" placeholder="e.g. Annual G&A synergies">
+
+                <label for="p-low">Target (low end)</label>
+                <input type="number" id="p-low">
+
+                <label for="p-high">Target (high end, leave blank if a single number)</label>
+                <input type="number" id="p-high">
+
+                <label for="p-unit">Unit</label>
+                <input type="text" id="p-unit" placeholder="e.g. $M, %, $/share">
+
+                <label for="p-note">Note (optional)</label>
+                <input type="text" id="p-note">
+
+                <button onclick="addPromise()">Add promise</button>
+                <p id="add-promise-msg"></p>
+            </details>
+
+            <section id="performance" class="card">
+                <h3>Stock performance since closing</h3>
+                <p>Price return from the closing date vs VNQ (Vanguard Real Estate ETF), filled in automatically. Dividends are excluded. Edit the numbers to test your own.</p>
+
+                <label for="price-close">Acquirer share price at closing ($)</label>
+                <input type="number" id="price-close">
+
+                <label for="price-now">Acquirer share price today ($)</label>
+                <input type="number" id="price-now">
+
+                <label for="index-close">VNQ at closing ($)</label>
+                <input type="number" id="index-close">
+
+                <label for="index-now">VNQ today ($)</label>
+                <input type="number" id="index-now">
+
+                <button onclick="comparePerformance()">Compare</button>
+                <p id="perf-result"></p>
+            </section>
+        </div>
+
+        <footer>Built by <a href="https://www.linkedin.com/in/ananya-bindal-451401256" target="_blank">Ananya Bindal</a>. Targets come from each company's announcement and actuals from later filings. For research and learning only, not investment advice.</footer>
+    </main>
+
+    <script src="config.js"></script>
+    <script src="data.js"></script>
+    <script src="data-more.js"></script>
+    <script src="live.js"></script>
+    <script src="stats.js"></script>
+    <script src="script.js"></script>
+    <script src="ai.js"></script>
+    <script src="glossary.js"></script>
+</body>
+</html>
