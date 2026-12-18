@@ -168,10 +168,25 @@ function drawGapChart() {
             return heading + `<a class="gc-row ${side}" href="tracker.html?deal=${r.i}" aria-label="${name}: ${signed(r.gap)} points vs VNQ. ${detail}">
                 <span class="gc-name">${name}</span>
                 <span class="gc-track">
-                    <span class="gc-bar" style="--w:${share}"></span>
-                    <span class="gc-val ${side}" style="--w:${share}">${signed(r.gap)} pts</span>
+                    <span class="gc-bar" style="--w:${share};--i:${n}"></span>
+                    <span class="gc-val ${side}" style="--w:${share};--i:${n}">${signed(r.gap)} pts</span>
                 </span>
                 <span class="gc-tip" aria-hidden="true">${detail}</span>
             </a>`;
         }).join("");
 }
+
+// Grow the bars once the chart is on screen (only the first time, and not if the visitor prefers less motion)
+(function () {
+    let box = document.getElementById("gap-chart");
+    if (!box || !("IntersectionObserver" in window)) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    box.classList.add("animate");
+    let watcher = new IntersectionObserver(function (entries) {
+        if (entries.some(function (e) { return e.isIntersecting; })) {
+            watcher.disconnect();
+            requestAnimationFrame(function () { box.classList.add("in"); });
+        }
+    }, { threshold: 0.35 });
+    watcher.observe(box);
+})();

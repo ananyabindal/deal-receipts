@@ -20,15 +20,15 @@
     <link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
     <link rel="preload" href="fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css">
-    <script src="site.js"></script>
+    <link rel="stylesheet" href="style.css?v=20261218e">
+    <script src="site.js?v=20261218e"></script>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
-    <div class="wrap">
+    <div class="site-header" id="site-header">
         <header class="topbar">
             <a class="brand" href="index.html">Deal Receipts</a>
-            <nav class="menu" id="site-menu" aria-label="Main"><a href="index.html#deals" aria-current="page">Deals</a><a href="tracker.html">Scorecard</a><a href="insights.html">Insights</a><a href="reits.html">REITs</a><a href="watchlist.html">Watchlist</a><a href="check.html">Check a deal</a><a href="about.html">Method</a></nav>
+            <nav class="menu" id="site-menu" aria-label="Main"><a href="index.html" aria-current="page">Homepage</a><a href="tracker.html">Receipts</a><a href="insights.html">Insights</a><a href="reits.html">REITs</a><a href="watchlist.html">Watchlist</a><a href="check.html">Check a deal</a><a href="about.html">Method</a></nav>
             <div class="controls">
                 <button class="switch" id="theme-btn" type="button" role="switch" aria-checked="false" aria-label="Light mode" title="Light mode"></button>
                 <button class="pill-btn" id="text-btn" type="button" aria-pressed="false" aria-label="Larger text">A+</button>
@@ -114,10 +114,10 @@
                 <h2 id="how-title">How each deal is checked</h2>
                 <p class="sub">The same three steps for every merger, using only the companies' own public filings.</p>
             </div>
-            <ol class="steps">
-                <li><h3>Find the promise</h3><p>When two REITs announce a merger, the press release puts numbers on it, like savings or extra earnings per share. Each one is recorded with the exact sentence it came from.</p></li>
-                <li><h3>Look for it in the results</h3><p>A year or two after closing, the company's results and annual report are checked for a reported number that matches that specific promise.</p></li>
-                <li><h3>Compare the stock</h3><p>The buyer's share price since closing is compared with a fund that holds most US REITs, updated live.</p></li>
+            <ol class="steps step-cards">
+                <li class="glass"><h3>Find the promise</h3><p>When two REITs announce a merger, the press release puts numbers on it, like savings or extra earnings per share. Each one is recorded with the exact sentence it came from.</p></li>
+                <li class="glass"><h3>Look for it in the results</h3><p>A year or two after closing, the company's results and annual report are checked for a reported number that matches that specific promise.</p></li>
+                <li class="glass"><h3>Compare the stock</h3><p>The buyer's share price since closing is compared with a fund that holds most US REITs, updated live.</p></li>
             </ol>
         </section>
 
@@ -137,13 +137,25 @@
         <section class="section about-me" aria-labelledby="me-title">
             <div>
                 <h2 id="me-title">Why I built this</h2>
+                <p style="margin-top:18px">Announcement day gets all the attention. The press release is polished, the numbers are big, and then almost nobody goes back to check. I wanted to know what happens after.</p>
+                <p>I'm starting the MS in Real Estate at NYU Schack, and I built this to learn how real estate deals actually create value, one filing at a time. If you work on REIT M&amp;A, or just have thoughts on what I got wrong, I'd love to hear from you.</p>
                 <div class="contact">
                     <a class="btn primary" href="https://www.linkedin.com/in/ananya-bindal-451401256" target="_blank" rel="noopener">Get in touch on LinkedIn</a>
+                    <a class="btn ghost" href="about.html#contact">Send a note</a>
                 </div>
             </div>
-            <div>
-                <p>Announcement day gets all the attention. The press release is polished, the numbers are big, and then almost nobody goes back to check. I wanted to know what happens after.</p>
-                <p>I'm starting the MS in Real Estate at NYU Schack, and I built this to learn how real estate deals actually create value, one filing at a time. If you work on REIT M&amp;A, or just have thoughts on what I got wrong, I'd love to hear from you.</p>
+            <div class="receipt-wrap" aria-hidden="true">
+                <div class="receipt">
+                    <p class="r-head">Deal Receipts</p>
+                    <p class="r-sub">Research log, NYU Schack MSRE</p>
+                    <div class="r-line"><span>REIT mergers traced</span><span id="rc-deals">13</span></div>
+                    <div class="r-line"><span>Promises logged</span><span id="rc-promises">30</span></div>
+                    <div class="r-line"><span>Peer checks</span><span id="rc-peers">10</span></div>
+                    <div class="r-line"><span>Confirmed by the company</span><span id="rc-confirmed">3</span></div>
+                    <div class="r-total"><span>Promises still unproven</span><span id="rc-unproven">27</span></div>
+                    <p class="r-foot">Checked against SEC filings<br>Last updated December 2026</p>
+                    <p class="r-sign">Ananya</p>
+                </div>
             </div>
         </section>
     </main>
@@ -153,11 +165,11 @@
             <span>For research and learning only, not investment advice.</span>
         </footer>
     </div>
-    <script src="config.js"></script>
-    <script src="data.js"></script>
-    <script src="data-more.js"></script>
-    <script src="live.js"></script>
-    <script src="stats.js"></script>
-    <script src="home.js"></script>
+    <script src="config.js?v=20261218e"></script>
+    <script src="data.js?v=20261218e"></script>
+    <script src="data-more.js?v=20261218e"></script>
+    <script src="live.js?v=20261218e"></script>
+    <script src="stats.js?v=20261218e"></script>
+    <script src="home.js?v=20261218e"></script>
 </body>
 </html>

@@ -20,15 +20,15 @@
     <link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
     <link rel="preload" href="fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css">
-    <script src="site.js"></script>
+    <link rel="stylesheet" href="style.css?v=20261218e">
+    <script src="site.js?v=20261218e"></script>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
-    <div class="wrap">
+    <div class="site-header" id="site-header">
         <header class="topbar">
             <a class="brand" href="index.html">Deal Receipts</a>
-            <nav class="menu" id="site-menu" aria-label="Main"><a href="index.html#deals">Deals</a><a href="tracker.html">Scorecard</a><a href="insights.html">Insights</a><a href="reits.html">REITs</a><a href="watchlist.html">Watchlist</a><a href="check.html">Check a deal</a><a href="about.html" aria-current="page">Method</a></nav>
+            <nav class="menu" id="site-menu" aria-label="Main"><a href="index.html">Homepage</a><a href="tracker.html">Receipts</a><a href="insights.html">Insights</a><a href="reits.html">REITs</a><a href="watchlist.html">Watchlist</a><a href="check.html">Check a deal</a><a href="about.html" aria-current="page">Method</a></nav>
             <div class="controls">
                 <button class="switch" id="theme-btn" type="button" role="switch" aria-checked="false" aria-label="Light mode" title="Light mode"></button>
                 <button class="pill-btn" id="text-btn" type="button" aria-pressed="false" aria-label="Larger text">A+</button>
@@ -43,10 +43,10 @@
         </section>
 
         <figure class="video-card glass">
-            <video controls muted playsinline preload="metadata" poster="walkthrough-poster.jpg">
-                <source src="walkthrough.mp4" type="video/mp4">
+            <video controls playsinline preload="metadata" poster="walkthrough-poster.jpg?v=3">
+                <source src="walkthrough.mp4?v=3" type="video/mp4">
             </video>
-            <figcaption>A short tour of the site, recorded in December 2026, so the prices shown will have moved since.</figcaption>
+            <figcaption>How one promise gets checked, start to finish, in under a minute. Stock figures are as of December 2026.</figcaption>
         </figure>
 
         <section class="section" aria-labelledby="walk-title">
@@ -95,7 +95,14 @@
 
         <hr class="silver-rule">
 
-        <section class="section method-rows" aria-label="The details">
+        <section class="section" aria-labelledby="fine-title" style="padding-bottom:0">
+            <div class="section-head center">
+                <h2 id="fine-title">The fine print</h2>
+                <p class="sub">The terms behind the verdicts, and how the trickier cases are handled.</p>
+            </div>
+        </section>
+
+        <section class="section method-rows" aria-label="The fine print" style="padding-top:20px">
             <div class="m-row"><h2>Two kinds of promise</h2><div><p>Dollar promises, like synergies and cost savings, only count as reported if a specific figure appears in the company's own sources. Per-share promises, like accretion to FFO or AFFO, show up in quarterly results, but only for the whole company, which is why most of them can only ever be "company-wide only".</p></div></div>
             <div class="m-row"><h2>Peer comparisons</h2><div><p>Earnings per share can rise after a merger for reasons that have nothing to do with the deal, like a strong year for rents. So every per-share promise is shown next to a similar REIT that did no big merger that year, using the closest per-share measure that peer reports (FFO, Core FFO or AFFO). If both grew 5%, the merger probably wasn't the reason. Peers measure things slightly differently, so treat the gap as a rough guide.</p></div></div>
             <div class="m-row"><h2>Company-wide figures</h2><div><p>Most per-share promises say the deal will be "accretive", which can't be checked exactly once two companies are combined. A few name a specific figure for the combined company, like Global Net Lease's forecast of $0.42 AFFO per share for the fourth quarter of 2023. Those are checked directly against the reported number.</p></div></div>
@@ -131,8 +138,8 @@
             <span>For research and learning only, not investment advice.</span>
         </footer>
     </div>
-    <script src="config.js"></script>
-    <script src="glossary.js"></script>
-    <script src="contact.js"></script>
+    <script src="config.js?v=20261218e"></script>
+    <script src="glossary.js?v=20261218e"></script>
+    <script src="contact.js?v=20261218e"></script>
 </body>
 </html>

@@ -31,6 +31,16 @@ function drawHeadline() {
     document.getElementById("n-deals").textContent = deals.length;
     document.getElementById("n-promises").textContent = promiseCount;
     document.getElementById("n-confirmed").textContent = "only " + numberWord(confirmed) + (confirmed === 1 ? " was" : " were");
+
+    // The receipt card in "Why I built this"
+    let peers = 0;
+    deals.forEach(function (deal) { deal.promises.forEach(function (p) { if (p.peer) peers++; }); });
+    let set = function (id, v) { let el = document.getElementById(id); if (el) el.textContent = v; };
+    set("rc-deals", deals.length);
+    set("rc-promises", promiseCount);
+    set("rc-peers", peers);
+    set("rc-confirmed", confirmed);
+    set("rc-unproven", promiseCount - confirmed);
 }
 
 function fillSectors() {

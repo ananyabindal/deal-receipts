@@ -79,4 +79,30 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     syncControls();
+    setUpHeader();
 });
+
+// The header tucks away while reading down the page, and comes back when the reader
+// scrolls up, moves the cursor to the top edge, or tabs into it with the keyboard.
+function setUpHeader() {
+    var header = document.getElementById("site-header");
+    if (!header) return;
+    var lastY = window.scrollY;
+    function show() { header.classList.remove("tucked"); }
+    function hide() {
+        if (header.querySelector(".topbar.open")) return; // phone menu is open
+        if (header.contains(document.activeElement)) return;
+        header.classList.add("tucked");
+    }
+    window.addEventListener("scroll", function () {
+        var y = window.scrollY;
+        header.classList.toggle("scrolled", y > 10);
+        if (y < 120 || y < lastY - 4) show();
+        else if (y > lastY + 4) hide();
+        lastY = y;
+    }, { passive: true });
+    document.addEventListener("mousemove", function (e) {
+        if (e.clientY < 80) show();
+    }, { passive: true });
+    header.addEventListener("focusin", show);
+}
