@@ -41,6 +41,7 @@ function drawHeadline() {
     set("rc-peers", peers);
     set("rc-confirmed", confirmed);
     set("rc-unproven", promiseCount - confirmed);
+    set("rc-filings", deals.filter(function (d) { return d.resultsSource; }).length);
 }
 
 function fillSectors() {
