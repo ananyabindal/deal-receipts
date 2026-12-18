@@ -48,7 +48,7 @@ function drawCard() {
     let chart = "https://finance.yahoo.com/quote/" + encodeURIComponent(r.ticker);
     let onSite = "";
     if (r.onSite) {
-        onSite = `<p class="r-owns">${safeText(r.onSite.text)} <a href="index.html?q=${encodeURIComponent(r.onSite.q)}#deals">See the deals</a></p>`;
+        onSite = `<p class="r-owns">${safeText(r.onSite.text)} <a href="./?q=${encodeURIComponent(r.onSite.q)}#deals">See the deals</a></p>`;
     }
     document.getElementById("reit-card").innerHTML = `
         <span class="r-tag sector-tag">${safeText(r.sector)}</span>
