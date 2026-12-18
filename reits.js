@@ -218,7 +218,12 @@ function loadGlobeWhenNear() {
         };
         document.head.appendChild(script);
     }
-    if (!("IntersectionObserver" in window)) { begin(); return; }
+    function near() {
+        let r = box.getBoundingClientRect();
+        return r.top < window.innerHeight + 300 && r.bottom > -300;
+    }
+    // Already on screen (or linked straight to it): load now
+    if (near() || !("IntersectionObserver" in window)) { begin(); return; }
     let watcher = new IntersectionObserver(function (entries) {
         if (entries.some(function (e) { return e.isIntersecting; })) {
             watcher.disconnect();
@@ -226,6 +231,10 @@ function loadGlobeWhenNear() {
         }
     }, { rootMargin: "300px 0px" });
     watcher.observe(box);
+    // Backup for browsers that pause the observer: check on scroll too
+    window.addEventListener("scroll", function onScroll() {
+        if (near()) { window.removeEventListener("scroll", onScroll); watcher.disconnect(); begin(); }
+    }, { passive: true });
 }
 
 drawFilters();

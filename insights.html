@@ -55,10 +55,15 @@
         <section class="section" aria-labelledby="stock-title">
             <div class="section-head">
                 <h2 id="stock-title">Stock performance since closing</h2>
-                <p class="lede" id="stock-summary" style="margin-top:12px"></p>
+                <p class="sub">How each buyer's stock has done since its deal closed, compared with VNQ, a fund that holds most US REITs.</p>
             </div>
-            <div class="gap-chart" id="gap-chart"></div>
-            <p class="sub" id="gc-note" style="margin-top:14px;font-size:.88rem"></p>
+            <div class="glass stock-panel">
+                <div class="stock-stats" id="stock-summary" aria-live="polite"></div>
+                <hr>
+                <h3 class="chart-title">Deal by deal</h3>
+                <p class="chart-sub" id="gc-note"></p>
+                <div class="gap-chart" id="gap-chart"></div>
+            </div>
         </section>
 
         <hr class="silver-rule">

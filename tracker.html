@@ -106,10 +106,12 @@
 
             <section id="performance" class="glass perf" aria-labelledby="perf-title">
                 <h2 id="perf-title" style="font-size:1.6rem">Stock performance since closing</h2>
-                <div class="perf-row">
-                    <div><div class="big" id="perf-stock">–</div><div class="lbl">Buyer's stock</div></div>
-                    <div><div class="big" id="perf-index">–</div><div class="lbl">VNQ, the REIT index</div></div>
-                    <div><div class="big no-gloss" id="perf-gap">–</div><div class="lbl">Difference</div></div>
+                <div class="perf-eq">
+                    <div class="eq-tile"><div class="lbl">Buyer's stock</div><div class="big no-gloss" id="perf-stock">–</div><div class="note">since closing</div></div>
+                    <span class="eq-op" aria-hidden="true">−</span>
+                    <div class="eq-tile"><div class="lbl">VNQ, the REIT index</div><div class="big no-gloss" id="perf-index">–</div><div class="note">same dates</div></div>
+                    <span class="eq-op" aria-hidden="true">=</span>
+                    <div class="eq-tile result" id="perf-result-tile"><div class="lbl">Difference</div><div class="big no-gloss" id="perf-gap">–</div><div class="note" id="perf-gap-word">percentage points</div></div>
                 </div>
                 <p id="perf-result" aria-live="polite"></p>
                 <p class="sub" id="perf-basis" style="font-size:.88rem;margin-top:6px">Price return only, so dividends are left out. That understates returns for high-yield REITs.</p>

@@ -50,9 +50,13 @@ function drawInsights() {
     });
     let beat = gaps.filter(function (g) { return g >= 0; }).length;
     let med = median(gaps);
+    let total = returnKind() === "total";
+    let medText = med === null ? "–" : (med >= 0 ? "+" : "−") + Math.abs(med).toFixed(1) + " pts";
     document.getElementById("stock-summary").innerHTML = gaps.length === 0
-        ? "No price data yet."
-        : `<strong>${beat} of ${gaps.length}</strong> acquirers' stocks have beaten VNQ since closing. The median acquirer is <strong>${med >= 0 ? "+" : ""}${med.toFixed(1)} percentage points</strong> vs the index (${returnKind() === "total" ? "total return, dividends included" : "price return, dividends excluded"}).`;
+        ? "<p>No price data yet.</p>"
+        : `<div class="eq-tile"><div class="lbl">Beat the REIT index</div><div class="big">${beat} of ${gaps.length}</div><div class="note">buyers' stocks since closing</div></div>
+           <div class="eq-tile"><div class="lbl">Median buyer vs VNQ</div><div class="big no-gloss ${med >= 0 ? "up" : "down"}">${medText}</div><div class="note">half did better, half worse</div></div>
+           <div class="eq-tile"><div class="lbl">Measured as</div><div class="big" style="font-size:1.35rem;line-height:1.25">${total ? "Total return" : "Price return"}</div><div class="note">${total ? "share price plus dividends" : "share price only, dividends left out"}</div></div>`;
     document.getElementById("prices-asof").innerText = asOf || "n/a";
 
     drawGapChart();
@@ -142,8 +146,7 @@ function drawGapChart() {
         return gap === null || isNaN(gap) ? null : { i: i, deal: deal, gap: gap, own: r.own, index: r.index };
     }).filter(Boolean).sort(function (a, b) { return b.gap - a.gap; });
 
-    document.getElementById("gc-note").textContent = "Each bar is one deal: the buyer's return since closing minus VNQ's over the same dates, " +
-        (returnKind() === "total" ? "with dividends included." : "on share price alone (dividends left out).") + " Tap a bar to open that deal.";
+    document.getElementById("gc-note").textContent = "Each bar is the buyer's return since closing minus VNQ's over the same dates. Tap a bar to open that deal.";
 
     let box = document.getElementById("gap-chart");
     if (rows.length === 0) { box.innerHTML = ""; return; }

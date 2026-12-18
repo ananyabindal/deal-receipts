@@ -18,7 +18,8 @@ async function loadClosingPrices() {
     // Every deal that still needs closing prices, as "PLD:2020-02-04"
     let needed = [];
     deals.forEach(function (deal) {
-        let date = toIsoDate(deal.closed);
+        // returnsFrom: a later start date where the closing day's prices are distorted (e.g. a special dividend)
+        let date = toIsoDate(deal.returnsFrom || deal.closed);
         if (!deal.performance && deal.ticker && date) {
             needed.push({ deal: deal, date: date });
         }
@@ -51,7 +52,7 @@ async function loadClosingPrices() {
 async function loadTotalReturns() {
     let items = [];
     deals.forEach(function (deal) {
-        let date = toIsoDate(deal.closed);
+        let date = toIsoDate(deal.returnsFrom || deal.closed);
         if (deal.ticker && date) items.push(deal.ticker + ":" + date, "VNQ:" + date);
     });
     if (items.length === 0) return;
@@ -60,7 +61,7 @@ async function loadTotalReturns() {
         if (!response.ok) throw new Error("total return service returned " + response.status);
         let totals = await response.json();
         deals.forEach(function (deal) {
-            let date = toIsoDate(deal.closed);
+            let date = toIsoDate(deal.returnsFrom || deal.closed);
             let own = totals[deal.ticker + ":" + date];
             let index = totals["VNQ:" + date];
             if (own && index) deal.totalReturn = { own: own.change, index: index.change };

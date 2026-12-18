@@ -153,7 +153,9 @@ function drawPerformance(acquirer, priceClose, priceNow, indexClose, indexNow, a
     document.getElementById("perf-index").textContent = signed(indexReturn);
     let gapBox = document.getElementById("perf-gap");
     gapBox.textContent = (gap >= 0 ? "+" : "−") + Math.abs(gap).toFixed(1) + " pts";
-    gapBox.className = "big " + (gap >= 0 ? "up" : "down");
+    gapBox.className = "big no-gloss " + (gap >= 0 ? "up" : "down");
+    document.getElementById("perf-result-tile").className = "eq-tile result " + (gap >= 0 ? "up" : "down");
+    document.getElementById("perf-gap-word").textContent = gap >= 0 ? "ahead of the index" : "behind the index";
 
     let verdict = gap >= 0
         ? "beat the REIT index by " + gap.toFixed(1) + " percentage points"
@@ -166,7 +168,9 @@ function clearPerformance(message) {
     ["perf-stock", "perf-index", "perf-gap"].forEach(function (id) {
         document.getElementById(id).textContent = "–";
     });
-    document.getElementById("perf-gap").className = "big";
+    document.getElementById("perf-gap").className = "big no-gloss";
+    document.getElementById("perf-result-tile").className = "eq-tile result";
+    document.getElementById("perf-gap-word").textContent = "percentage points";
     document.getElementById("perf-result").textContent = message || "";
 }
 

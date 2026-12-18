@@ -75,7 +75,7 @@ deals.push(
         ticker: "DOC",
         sector: "Healthcare",
         target: "Physicians Realty Trust",
-        summary: "The one confirmed promise in the dataset: about $50M of synergies reported against a $40M+ target.",
+        summary: "The clearest receipt in the dataset: about $50M of synergies reported against a $40M+ target.",
         announced: "October 30, 2023",
         closed: "March 1, 2024",
         checked: "December 2026",
@@ -84,7 +84,7 @@ deals.push(
         source: "https://www.sec.gov/Archives/edgar/data/1574540/000110465923112348/tm2329142d1_ex99-1.htm",
         resultsSource: "https://www.businesswire.com/news/home/20250203326969/en",
         performance: { priceClose: 17.1, priceNow: 19.89, indexClose: 86.57, indexNow: 95.6, asOf: "December 17, 2026" },
-        take: "The exception in this dataset: Healthpeak reported its synergies directly, about $50M achieved in 2024 against a promise of at least $40M by the end of year one. Healthpeak now trades under Physicians Realty's old ticker, DOC.",
+        take: "One of only three promises in this dataset confirmed in the company's own words: Healthpeak reported its synergies directly, about $50M achieved in 2024 against a promise of at least $40M by the end of year one. Healthpeak now trades under Physicians Realty's old ticker, DOC.",
         takeKey: "Healthpeak reported its synergies directly",
         promises: [
             { name: "At least: run-rate synergies by end of year one", low: 40, high: 40, unit: "$M", actual: 50, mergerSpecific: true, note: "FY2024 results: 'Achieved approximately $50 million of merger-related synergies during 2024'" },
@@ -208,7 +208,8 @@ deals.push(
         exchangeRatio: "1:1, plus a $4.82 per share special dividend for HTA holders",
         source: "https://www.sec.gov/Archives/edgar/data/1495491/000119312522058320/d275110dex991.htm",
         resultsSource: "https://www.sec.gov/Archives/edgar/data/1360604/000136060424000038/a2023annualreporta02pdf.htm",
-        take: "A clean receipt: one dollar target, reported in the company's own words. The release also said the deal would be accretive per share once synergies were realized, but gave no number to check. Whether shareholders came out ahead is a separate question, shown in the stock comparison below.",
+        returnsFrom: "2022-07-22",
+        take: "A clean receipt: one dollar target, reported in the company's own words. The release also said the deal would be accretive per share once synergies were realized, but gave no number to check. Whether shareholders came out ahead is a separate question, shown in the stock comparison below. That comparison starts on July 22, 2022, just after HTA's special dividend, so the payout doesn't distort it.",
         takeKey: "A clean receipt",
         promises: [
             { name: "Annual run-rate cost synergies within 12 months", low: 33, high: 36, unit: "$M", actual: 35, mergerSpecific: true, note: "2023 annual report: 'we achieved our targeted annual synergies of $35 million well ahead of schedule.' Legally HTA was the surviving company, renamed Healthcare Realty" }

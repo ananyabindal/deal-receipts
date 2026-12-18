@@ -4,11 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Method | Deal Receipts</title>
-    <meta name="description" content="How Deal Receipts records REIT merger promises and checks them against later filings, peers and the share price.">
+    <meta name="description" content="How Deal Receipts records REIT merger promises and checks them against later filings, peers and total shareholder returns.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Deal Receipts">
     <meta property="og:title" content="Method | Deal Receipts">
-    <meta property="og:description" content="How Deal Receipts records REIT merger promises and checks them against later filings, peers and the share price.">
+    <meta property="og:description" content="How Deal Receipts records REIT merger promises and checks them against later filings, peers and total shareholder returns.">
     <meta property="og:url" content="https://ananyabindal.github.io/deal-receipts/about.html">
     <meta property="og:image" content="https://ananyabindal.github.io/deal-receipts/og-image-v4.png">
     <meta property="og:image:width" content="2400">
@@ -37,43 +37,93 @@
         </header>
     </div>
     <main id="main" class="wrap">
-        <section class="page-head">
-            <h1>Method</h1>
-            <p class="lede">How each promise is found, how it's matched to what was reported, and where the limits are.</p>
+        <section class="page-head center">
+            <h1>How every deal is checked</h1>
+            <p class="lede">Each promise is found in the merger announcement, matched against what the company reported later, and set next to how the stock actually did.</p>
         </section>
-        <article class="prose" style="padding-bottom:60px">
-            <h2>What this site checks</h2>
-            <p>When two REITs announce a merger, the press release puts numbers on the deal: cost savings, higher earnings per share, value from development. Each numbered promise is recorded with the exact sentence it came from, then matched against what the company reported after closing.</p>
 
-            <h2>How each promise is judged</h2>
-            <ul class="verdict-list">
-                <li><span><span class="st ok"><span class="i" aria-hidden="true">✓</span>Confirmed</span></span><span>The company reported a number for this specific promise, and it met the target.</span></li>
-                <li><span><span class="st partial"><span class="i" aria-hidden="true">≈</span>Company-wide only</span></span><span>The company's overall earnings per share grew past the target, but it never said how much came from the merger, so the market or other deals may explain it. Where possible, a peer REIT's growth is shown for comparison.</span></li>
-                <li><span><span class="st none"><span class="i" aria-hidden="true">○</span>Not reported</span></span><span>No figure for this promise appears in the results, annual reports or calls checked.</span></li>
-                <li><span><span class="st miss"><span class="i" aria-hidden="true">✕</span>Missed</span></span><span>The company reported a number for this promise, and it fell short of the target. Global Net Lease's forecast for its quarterly AFFO per share is the one example so far.</span></li>
-            </ul>
+        <figure class="video-card glass">
+            <video controls muted playsinline preload="metadata" poster="walkthrough-poster.jpg">
+                <source src="walkthrough.mp4" type="video/mp4">
+            </video>
+            <figcaption>A short tour of the site, recorded in December 2026, so the prices shown will have moved since.</figcaption>
+        </figure>
 
-            <h2>Two kinds of promise</h2>
-            <p>Dollar promises, like synergies and cost savings, only count as reported if a specific figure appears in the company's own sources. Per-share promises, like accretion to FFO or AFFO, show up in quarterly results, but only for the whole company, which is why most of them can only ever be "company-wide only".</p>
+        <section class="section" aria-labelledby="walk-title">
+            <div class="section-head center">
+                <h2 id="walk-title">One deal, start to finish</h2>
+                <p class="sub">Healthpeak's 2024 merger with Physicians Realty, the way every deal on this site is checked.</p>
+            </div>
+            <ol class="walk">
+                <li class="glass">
+                    <span class="walk-when">Oct 2023, announcement</span>
+                    <h3>Find the promise</h3>
+                    <p class="walk-quote no-gloss">"run-rate synergies of <span class="mark">at least $40 million</span> by the end of year one"</p>
+                </li>
+                <li class="glass">
+                    <span class="walk-when">Feb 2025, full-year results</span>
+                    <h3>Find the result</h3>
+                    <p class="walk-quote no-gloss">"Achieved <span class="mark ok">approximately $50 million</span> of merger-related synergies during 2024."</p>
+                </li>
+                <li class="glass">
+                    <span class="walk-when">The verdict</span>
+                    <h3>Compare the two</h3>
+                    <p><span class="st ok"><span class="i" aria-hidden="true">✓</span>Confirmed</span></p>
+                    <p class="walk-small">Promised $40M, reported $50M, in the company's own words.</p>
+                </li>
+                <li class="glass">
+                    <span class="walk-when">Since closing</span>
+                    <h3>Check the stock</h3>
+                    <p class="walk-small">Healthpeak's total return, dividends included, set against VNQ's over the same dates.</p>
+                    <p><a href="tracker.html?deal=6">See the full receipt</a></p>
+                </li>
+            </ol>
+        </section>
 
-            <h2>How deep each deal is checked</h2>
-            <p>The first three deals (Prologis and Duke, Realty Income and Spirit, Extra Space and Life Storage) were checked against results releases, annual reports and earnings calls. The others use the first full-year results release or annual report after closing. A deeper check could find disclosures this one missed, so for those deals "not reported" means not reported in the sources linked on the deal. Each deal shows the month it was last checked.</p>
+        <section class="section" aria-labelledby="verdict-title">
+            <div class="section-head center">
+                <h2 id="verdict-title">The four verdicts</h2>
+                <p class="sub">Every promise ends up as one of these. Each has its own symbol, so colour is never the only signal.</p>
+            </div>
+            <div class="verdict-cards">
+                <div class="glass v-card ok"><span class="v-icon" aria-hidden="true">✓</span><h3>Confirmed</h3><p>The company reported a number for this specific promise, and it met the target.</p></div>
+                <div class="glass v-card partial"><span class="v-icon" aria-hidden="true">≈</span><h3>Company-wide only</h3><p>Overall earnings per share grew past the target, but the company never said how much came from the merger.</p></div>
+                <div class="glass v-card none"><span class="v-icon" aria-hidden="true">○</span><h3>Not reported</h3><p>No figure for this promise appears in the results, annual reports or calls checked.</p></div>
+                <div class="glass v-card miss"><span class="v-icon" aria-hidden="true">✕</span><h3>Missed</h3><p>The company reported a number and it fell short. Global Net Lease's quarterly AFFO forecast is the one example so far.</p></div>
+            </div>
+        </section>
 
-            <h2>Peer comparisons</h2>
-            <p>A company's earnings per share can rise after a merger for reasons that have nothing to do with the deal, like a strong year for rents. So every per-share promise is shown next to a similar REIT that did no big merger that year, using the closest per-share measure that peer reports (FFO, Core FFO or AFFO). If both grew 5%, the merger probably wasn't the reason. Peers measure things slightly differently, so treat the gap as a rough guide, not an exact figure.</p>
+        <hr class="silver-rule">
 
-            <h2>When a promise names a company-wide figure</h2>
-            <p>Most per-share promises say the deal will be "accretive", which can't be checked exactly once the two companies are combined. A few name a specific figure for the combined company, like Global Net Lease's forecast of $0.42 AFFO per share for the fourth quarter of 2023. Those are checked directly against the reported number.</p>
+        <section class="section method-rows" aria-label="The details">
+            <div class="m-row"><h2>Two kinds of promise</h2><div><p>Dollar promises, like synergies and cost savings, only count as reported if a specific figure appears in the company's own sources. Per-share promises, like accretion to FFO or AFFO, show up in quarterly results, but only for the whole company, which is why most of them can only ever be "company-wide only".</p></div></div>
+            <div class="m-row"><h2>Peer comparisons</h2><div><p>Earnings per share can rise after a merger for reasons that have nothing to do with the deal, like a strong year for rents. So every per-share promise is shown next to a similar REIT that did no big merger that year, using the closest per-share measure that peer reports (FFO, Core FFO or AFFO). If both grew 5%, the merger probably wasn't the reason. Peers measure things slightly differently, so treat the gap as a rough guide.</p></div></div>
+            <div class="m-row"><h2>Company-wide figures</h2><div><p>Most per-share promises say the deal will be "accretive", which can't be checked exactly once two companies are combined. A few name a specific figure for the combined company, like Global Net Lease's forecast of $0.42 AFFO per share for the fourth quarter of 2023. Those are checked directly against the reported number.</p></div></div>
+            <div class="m-row"><h2>How deep each check goes</h2><div><p>The first three deals (Prologis and Duke, Realty Income and Spirit, Extra Space and Life Storage) were checked against results releases, annual reports and earnings calls. The others use the first full-year results release or annual report after closing. A deeper check could find disclosures this one missed, so "not reported" means not reported in the sources linked on each deal. Each deal shows the month it was last checked.</p></div></div>
+            <div class="m-row"><h2>Stock performance</h2><div><p>The buyer's total return from closing, meaning the share price change plus every dividend paid, is compared with VNQ's total return over the same dates. Counting dividends matters for REITs, which pay out most of their profit: on price alone, a high-yield REIT like Realty Income looks far worse than it is. Returns come from Yahoo Finance's dividend-adjusted prices and update daily. If that lookup fails, the site falls back to price-only returns and says so.</p></div></div>
+            <div class="m-row"><h2>AI features</h2><div><p>Check a deal and the import tool use Gemini to draft promises from SEC filings. AI can make mistakes, so every extracted promise shows the sentence it came from. Nothing AI-drafted enters the curated dataset without being checked by hand.</p></div></div>
+        </section>
 
-            <h2>Stock performance</h2>
-            <p>The buyer's total return from the closing date, meaning the share price change plus every dividend paid, is compared with VNQ's total return over the same dates. VNQ is a fund that holds most US REITs. Counting dividends matters for REITs, which pay out most of their profit: on price alone, a high-yield REIT like Realty Income looks worse than it is. Returns come from Yahoo Finance's dividend-adjusted prices and update daily. If that lookup fails, the site falls back to price-only returns and says so.</p>
-
-            <h2>AI features</h2>
-            <p>Check a deal and the import tool use Gemini to draft promises from SEC filings. AI can make mistakes, so every extracted promise shows the sentence it came from. Nothing AI-drafted enters the curated dataset without being checked by hand.</p>
-
-            <h2>Spotted something wrong?</h2>
-            <p>I'd genuinely like to know. <a href="https://www.linkedin.com/in/ananya-bindal-451401256" target="_blank" rel="noopener">Message me on LinkedIn</a>.</p>
-        </article>
+        <section class="section" id="contact" aria-labelledby="contact-title">
+            <div class="glass contact-card">
+                <div>
+                    <h2 id="contact-title">Spotted something wrong?</h2>
+                    <p class="sub">A number, a source, a verdict you'd call differently. Send a note here and it comes straight to me.</p>
+                </div>
+                <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field" id="contact-form">
+                    <input type="hidden" name="form-name" value="contact">
+                    <p class="sr-only"><label>Leave this empty <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+                    <div class="c-two">
+                        <div><label for="c-name">Name (optional)</label><input class="field" id="c-name" name="name" type="text" autocomplete="name"></div>
+                        <div><label for="c-email">Email, if you'd like a reply (optional)</label><input class="field" id="c-email" name="email" type="email" autocomplete="email"></div>
+                    </div>
+                    <label for="c-msg">Your note</label>
+                    <textarea class="field" id="c-msg" name="message" rows="5" required placeholder="Like: the Kimco synergy figure is in the Q3 2022 call"></textarea>
+                    <button class="btn primary" type="submit">Send note</button>
+                    <p class="status" id="c-status" aria-live="polite"></p>
+                </form>
+            </div>
+        </section>
     </main>
     <div class="wrap">
         <footer class="site-foot">
@@ -81,6 +131,8 @@
             <span>For research and learning only, not investment advice.</span>
         </footer>
     </div>
+    <script src="config.js"></script>
     <script src="glossary.js"></script>
+    <script src="contact.js"></script>
 </body>
 </html>
