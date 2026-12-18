@@ -654,9 +654,8 @@ table.data .quote { display: block; margin-top: 6px; font-family: "Newsreader", 
 .bar { height: 6px; background: var(--line); border-radius: 999px; margin-top: 16px; overflow: hidden; }
 .bar-fill { height: 100%; background: var(--promise); border-radius: 999px; }
 .r-foot { color: var(--muted); font-size: 0.85rem; margin-top: 8px; }
-.callout { padding: 28px 32px; margin-top: 36px; display: grid; grid-template-columns: minmax(220px, 1fr) 2.4fr; gap: 36px; align-items: start; }
-.callout p { color: var(--soft); margin: 0 0 16px; }
-@media (max-width: 760px) { .callout { grid-template-columns: 1fr; gap: 10px; } }
+.callout { padding: 28px 32px; margin-top: 36px; }
+.callout p { color: var(--soft); margin: 10px 0 16px; max-width: none; }
 
 /* ---------- Homepage sections ---------- */
 .steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 36px; counter-reset: step; }
@@ -1156,3 +1155,21 @@ html { scroll-padding-top: 96px; }
 .t-no { background: color-mix(in srgb, var(--none) 9%, transparent); border: 1px solid color-mix(in srgb, var(--none) 42%, transparent); }
 .t-no .t-num { color: var(--none); }
 .about-me .tally-card .t-foot { color: var(--muted); font-size: .82rem; margin-top: 18px; line-height: 1.5; }
+
+/* Insights heading: title on one line, summary underneath running the full width */
+.page-head.wide .lede { max-width: none; }
+.page-head.wide h1 { white-space: nowrap; }
+@media (max-width: 760px) { .page-head.wide h1 { white-space: normal; } }
+
+/* Tally card: smaller and quieter so the text leads */
+.about-me { grid-template-columns: 1.5fr 1fr; }
+.tally-card { padding: 20px 22px; max-width: 360px; justify-self: end; width: 100%; }
+.tally-card::before { width: 220px; height: 220px; right: -90px; top: -100px; opacity: .7; }
+.t-head { font-size: 1.05rem; }
+.t-grid { gap: 14px 18px; margin: 14px 0; padding-bottom: 14px; }
+.t-num { font-size: 1.55rem; }
+.t-lbl { font-size: .78rem; margin-top: 4px; }
+.t-split { gap: 10px; }
+.t-split > div { padding: 10px 12px; border-radius: 10px; }
+.about-me .tally-card .t-foot { font-size: .74rem; margin-top: 12px; }
+@media (max-width: 900px) { .tally-card { justify-self: start; } }
