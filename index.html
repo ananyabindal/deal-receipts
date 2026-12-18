@@ -3,122 +3,156 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Deal Receipts | REIT M&A scorecard</title>
-    <meta name="description" content="11 REIT mergers and 27 promises, checked against what the companies reported after closing. Only 1 was ever reported as the merger's own result.">
+    <title>Deal Receipts: did REIT mergers keep their promises?</title>
+    <meta name="description" content="13 REIT mergers and 30 promises, checked against what the companies reported after closing. Only 3 were ever confirmed by the company.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Deal Receipts">
     <meta property="og:title" content="Deal Receipts: did REIT mergers keep their promises?">
-    <meta property="og:description" content="11 REIT mergers and 27 promises, checked against what the companies reported after closing. Only 1 was ever reported as the merger's own result.">
+    <meta property="og:description" content="13 REIT mergers and 30 promises, checked against what the companies reported after closing. Only 3 were ever confirmed by the company.">
     <meta property="og:url" content="https://ananyabindal.github.io/deal-receipts/">
-    <meta property="og:image" content="https://ananyabindal.github.io/deal-receipts/og-image-v3.png">
+    <meta property="og:image" content="https://ananyabindal.github.io/deal-receipts/og-image-v4.png">
     <meta property="og:image:width" content="2400">
     <meta property="og:image:height" content="1260">
     <meta property="og:image:alt" content="Deal Receipts: did REIT mergers keep their promises?">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#170C11">
+    <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+    <link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+    <link rel="preload" href="fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
+    <script src="site.js"></script>
 </head>
-<body class="home">
-    <header class="hero">
-        <div class="wrap">
-            <nav class="nav">
-                <span>HOMEPAGE</span>
-                <span><a href="tracker.html">SCORECARD</a><a href="insights.html">INSIGHTS</a><a href="check.html">CHECK A DEAL</a><a href="about.html">HOW IT WORKS</a></span>
-            </nav>
-            <p class="eyebrow">REIT M&amp;A SCORECARD</p>
-            <h1>Billion-dollar REIT mergers are sold on <em>promises</em>.</h1>
-            <p class="hero-line">Millions in synergies, higher earnings. Almost none of them ever show whether it happened. Deal Receipts tracks what was promised against what was delivered.</p>
-            <p class="hero-why">Shareholders approve these deals based on those promises.</p>
-            <a class="cta" href="#example">See an example ↓</a>
-            <a class="cta-2" href="tracker.html">Open the scorecard</a>
-        </div>
-    </header>
-    <main class="wrap">
-        <section class="steps-section">
-            <h2>How it works</h2>
-            <div class="steps">
-                <div class="step">
-                    <div class="step-num">01</div>
-                    <h3>Find the promise</h3>
-                    <p>When two REITs announce a merger, they put numbers on it: savings, higher earnings per share. We record each one from the press release.</p>
-                </div>
-                <div class="step">
-                    <div class="step-num">02</div>
-                    <h3>Check what was reported</h3>
-                    <p>A year or two later, we read the company's own results and annual reports for a matching number.</p>
-                </div>
-                <div class="step">
-                    <div class="step-num">03</div>
-                    <h3>Compare the stock</h3>
-                    <p>We also track how the buyer's share price has done since the deal closed, against a fund that holds most US REITs.</p>
-                </div>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap">
+        <header class="topbar">
+            <a class="brand" href="index.html">Deal Receipts</a>
+            <nav class="menu" id="site-menu" aria-label="Main"><a href="index.html#deals" aria-current="page">Deals</a><a href="tracker.html">Scorecard</a><a href="insights.html">Insights</a><a href="reits.html">REITs</a><a href="watchlist.html">Watchlist</a><a href="check.html">Check a deal</a><a href="about.html">Method</a></nav>
+            <div class="controls">
+                <button class="switch" id="theme-btn" type="button" role="switch" aria-checked="false" aria-label="Light mode" title="Light mode"></button>
+                <button class="pill-btn" id="text-btn" type="button" aria-pressed="false" aria-label="Larger text">A+</button>
+                <button class="pill-btn menu-toggle" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
             </div>
-        </section>
-
-        <section class="example" id="example">
-            <h2>One deal, start to finish</h2>
-            <p class="sub">Healthpeak + Physicians Realty Trust, a $21 billion healthcare REIT merger that closed in March 2024.</p>
-            <div class="example-card">
-                <div class="ex-col">
-                    <div class="ex-label">The promise · Oct 2023</div>
-                    <div class="ex-big">$40M+</div>
-                    <p>"At least $40 million" a year in synergies by the end of the first year.</p>
-                    <a href="https://www.sec.gov/Archives/edgar/data/1574540/000110465923112348/tm2329142d1_ex99-1.htm" target="_blank">Merger announcement ↗</a>
-                </div>
-                <div class="ex-arrow">→</div>
-                <div class="ex-col">
-                    <div class="ex-label">What was reported · Feb 2025</div>
-                    <div class="ex-big">~$50M</div>
-                    <p>"Approximately $50 million of merger-related synergies during 2024."</p>
-                    <a href="https://www.businesswire.com/news/home/20250203326969/en" target="_blank">Full-year results ↗</a>
-                </div>
-                <div class="ex-arrow">→</div>
-                <div class="ex-col ex-verdict">
-                    <div class="ex-label">Verdict</div>
-                    <div class="ex-big">Kept</div>
-                    <p>Promised, delivered, and confirmed in the company's own numbers. This is what keeping your word looks like.</p>
-                </div>
-            </div>
-        </section>
-
-    </main>
-
-    <section class="finding">
-        <div class="wrap">
-            <p class="eyebrow dark">THE FINDING</p>
-            <p class="finding-line">Only <em id="headline-stat"></em> merger promises <span id="headline-verb">was</span> ever confirmed by the company.</p>
-            <p class="sub">Healthpeak is the exception. Most promises never get a follow-up number. <a href="insights.html">See the full insights →</a></p>
-            <div class="stats">
-                <div class="stat"><div class="num" id="stat-deals"></div><div class="lbl">REIT mergers tracked</div></div>
-                <div class="stat"><div class="num" id="stat-promises"></div><div class="lbl">promises recorded from press releases</div></div>
-                <div class="stat"><div class="num" id="stat-beat"></div><div class="lbl">buyers' stocks beat the REIT index since closing</div></div>
-            </div>
-        </div>
-    </section>
-
-    <main class="wrap">
-
-        <h2>The receipts</h2>
-        <p class="sub">Every deal tracked so far. Tap one to see each promise and what happened to it.</p>
-        <div class="receipts" id="receipts"></div>
-
-        <section class="check-band">
+        </header>
+    </div>
+    <main id="main" class="wrap">
+        <section class="hero">
             <div>
-                <h3>Got a deal in mind?</h3>
-                <p>Pick a recent REIT merger and see its promises, pulled straight from the SEC filing.</p>
+                <p class="byline">By <strong>Ananya Bindal</strong>, incoming MS in Real Estate student at NYU Schack</p>
+                <h1>Billion-dollar REIT mergers are sold on promises.</h1>
+                <p class="lede"><span id="n-deals">13</span> of these mergers, traced from announcement to results. Of their <span class="mark"><span id="n-promises">30</span> promises</span>, <span class="mark ok"><span id="n-confirmed">only three were</span> ever confirmed</span> by the company.</p>
+                <a class="btn primary" href="#deals">See the deals</a>
+                <a class="btn ghost" href="#how">How each deal is checked</a>
             </div>
-            <a class="cta" href="check.html">Check a deal yourself →</a>
+            <div class="evidence" aria-label="Example: Healthpeak's promise and result">
+                <figure class="doc glass" style="margin:0">
+                    <figcaption class="doc-src"><span><strong>Healthpeak</strong>, merger announcement</span><span>Oct 30, 2023</span></figcaption>
+                    <blockquote>The merger is expected to generate run-rate synergies of <span class="mark">at least $40 million</span> by the end of year one and up to $60 million by the end of year two.</blockquote>
+                </figure>
+                <figure class="doc glass" style="margin-bottom:0;margin-right:0">
+                    <figcaption class="doc-src"><span><strong>Healthpeak</strong>, full-year results</span><span>Feb 3, 2025</span></figcaption>
+                    <blockquote>Achieved <span class="mark ok">approximately $50 million</span> of merger-related synergies during 2024.</blockquote>
+                </figure>
+                <p class="stamp"><span class="tick" aria-hidden="true">✓</span>Confirmed <span class="what">promised $40M, reported $50M</span></p>
+            </div>
         </section>
 
-        <section class="why">
-            <h3>Why I built this</h3>
-            <p>Announcement day gets all the attention, but I've always wanted to know what happens after. I'm interested in how real estate deals create value, so I built a simple way to check the pitch against the numbers, one deal at a time.</p>
+        <hr class="silver-rule">
+
+        <section class="section reit-strip" aria-labelledby="reit-title">
+            <div>
+                <h2 id="reit-title">First, what's a REIT?</h2>
+                <ul class="sector-chips" aria-label="Kinds of property REITs own">
+                    <li>Warehouses</li><li>Apartments</li><li>Malls</li><li>Offices</li><li>Data centres</li><li>Cell towers</li><li>Hospitals</li><li>Self-storage</li>
+                </ul>
+            </div>
+            <div>
+                <p>A REIT, or real estate investment trust, is a company that owns buildings that earn rent and trades on the stock market like any other share. Buying one share means owning a sliver of thousands of properties.</p>
+                <p>In the US, REITs must pay out most of their profit as dividends, so growing by buying another REIT is common. Those mergers come with promises of savings and higher earnings per share, and that's what this site checks.</p>
+                <p style="margin-top:18px"><a href="reits.html">Explore the biggest REITs around the world</a></p>
+            </div>
         </section>
-        <footer>Built by <a href="https://www.linkedin.com/in/ananya-bindal-451401256" target="_blank">Ananya Bindal</a>. Prices as of <span id="prices-asof"></span>. For research and learning only, not investment advice.</footer>
+
+        <hr class="silver-rule">
+
+        <section class="section" id="deals" aria-labelledby="deals-title">
+            <div class="section-head">
+                <h2 id="deals-title">Every deal, and what happened to its promises</h2>
+                <p class="sub">Search by company, filter by sector or result, and tick two deals to compare them side by side.</p>
+            </div>
+            <div class="finder-controls">
+                <label class="sr-only" for="q">Search deals</label>
+                <input class="field search" id="q" type="search" placeholder="Search a company, like Prologis" autocomplete="off">
+                <label class="sr-only" for="sector">Sector</label>
+                <select class="field" id="sector"><option value="">All sectors</option></select>
+                <label class="sr-only" for="sort">Sort by</label>
+                <select class="field" id="sort">
+                    <option value="recent">Most recently closed</option>
+                    <option value="best">Stock vs index: best first</option>
+                    <option value="worst">Stock vs index: worst first</option>
+                    <option value="promises">Most promises</option>
+                </select>
+                <label class="toggle-chip"><input type="checkbox" id="only-confirmed"> Has a confirmed promise</label>
+            </div>
+            <p class="result-count" id="result-count" aria-live="polite"></p>
+            <table class="deal-table">
+                <thead><tr><th scope="col">Deal</th><th scope="col">Promises</th><th scope="col">Stock vs REIT index</th><th scope="col"><span class="sr-only">Compare</span></th></tr></thead>
+                <tbody id="deal-rows"></tbody>
+            </table>
+            <button class="btn ghost small show-all" id="show-all" type="button" aria-expanded="false" aria-controls="deal-rows">Show all deals</button>
+            <div class="compare-bar glass" id="compare-bar" hidden>
+                <span id="compare-text" aria-live="polite"></span>
+                <a class="btn primary small" id="compare-go" href="compare.html">Compare</a>
+            </div>
+        </section>
+
+        <hr class="silver-rule">
+
+        <section class="section" id="how" aria-labelledby="how-title">
+            <div class="section-head">
+                <h2 id="how-title">How each deal is checked</h2>
+                <p class="sub">The same three steps for every merger, using only the companies' own public filings.</p>
+            </div>
+            <ol class="steps">
+                <li><h3>Find the promise</h3><p>When two REITs announce a merger, the press release puts numbers on it, like savings or extra earnings per share. Each one is recorded with the exact sentence it came from.</p></li>
+                <li><h3>Look for it in the results</h3><p>A year or two after closing, the company's results and annual report are checked for a reported number that matches that specific promise.</p></li>
+                <li><h3>Compare the stock</h3><p>The buyer's share price since closing is compared with a fund that holds most US REITs, updated live.</p></li>
+            </ol>
+        </section>
+
+        <hr class="silver-rule">
+
+        <section class="section" aria-labelledby="watch-title">
+            <div class="section-head">
+                <h2 id="watch-title">Deals to watch</h2>
+                <p class="sub">Recent REIT mergers, pulled from SEC filings. Too new to judge, but their promises are already on the record.</p>
+            </div>
+            <ul class="watch-list" id="watch-teaser"><li class="w-meta">Loading recent mergers…</li></ul>
+            <p style="margin-top:18px"><a href="watchlist.html">See the full watchlist</a></p>
+        </section>
+
+        <hr class="silver-rule">
+
+        <section class="section about-me" aria-labelledby="me-title">
+            <div>
+                <h2 id="me-title">Why I built this</h2>
+                <div class="contact">
+                    <a class="btn primary" href="https://www.linkedin.com/in/ananya-bindal-451401256" target="_blank" rel="noopener">Get in touch on LinkedIn</a>
+                </div>
+            </div>
+            <div>
+                <p>Announcement day gets all the attention. The press release is polished, the numbers are big, and then almost nobody goes back to check. I wanted to know what happens after.</p>
+                <p>I'm starting the MS in Real Estate at NYU Schack, and I built this to learn how real estate deals actually create value, one filing at a time. If you work on REIT M&amp;A, or just have thoughts on what I got wrong, I'd love to hear from you.</p>
+            </div>
+        </section>
     </main>
+    <div class="wrap">
+        <footer class="site-foot">
+            <span>Built by <a href="https://www.linkedin.com/in/ananya-bindal-451401256" target="_blank" rel="noopener">Ananya Bindal</a>. <span>Prices as of <span id="prices-asof"></span>.</span></span>
+            <span>For research and learning only, not investment advice.</span>
+        </footer>
+    </div>
     <script src="config.js"></script>
     <script src="data.js"></script>
     <script src="data-more.js"></script>

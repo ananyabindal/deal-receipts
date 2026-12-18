@@ -90,11 +90,11 @@ function showCheck(data, sourceUrl) {
     let deal = data.deal;
     let title = deal.acquirer && deal.target ? `${safeText(deal.acquirer)} + ${safeText(deal.target)}` : "This deal";
     let details = [deal.announced ? "Announced " + deal.announced : "", readableValue(deal.value), deal.exchangeRatio].filter(Boolean).map(safeText).join(" | ");
-    let source = sourceUrl ? `<p><a href="${safeText(sourceUrl)}" target="_blank">Source: announcement press release</a></p>` : "";
+    let source = sourceUrl ? `<p><a href="${safeText(sourceUrl)}" target="_blank">Announcement press release ↗</a></p>` : "";
 
     if (data.promises.length === 0) {
         document.getElementById("check-results").innerHTML = `
-            <section id="deal-info"><h2>${title}</h2><p>${details}</p>${source}
+            <section id="deal-info" class="glass"><h2>${title}</h2><p>${details}</p>${source}
             <p class="take"><strong>No numbered promises found.</strong> Gemini didn't find any quantified targets in this text. That can mean the release only uses words like "accretive", or that this isn't the announcement release.</p></section>`;
         return;
     }
@@ -112,9 +112,9 @@ function showCheck(data, sourceUrl) {
         }
         return `
             <tr>
-                <td>${safeText(p.name)}<span class="quote">"${safeText(p.quote)}"</span></td>
-                <td>${safeText(fmtTarget(p))}</td>
-                <td class="history">${history}</td>
+                <td data-label="Promise">${safeText(p.name)}<span class="quote">"${safeText(p.quote)}"</span></td>
+                <td data-label="Target">${safeText(fmtTarget(p))}</td>
+                <td data-label="How past promises like this played out" class="history">${history}</td>
             </tr>
         `;
     }).join("");
@@ -125,14 +125,14 @@ function showCheck(data, sourceUrl) {
         : `Every promise here is a per-share target. Those are easier to follow, because FFO and AFFO are reported every quarter, but only for the whole company: in past deals, earnings cleared the target, yet no company reported how much came from the merger.`;
 
     document.getElementById("check-results").innerHTML = `
-        <section id="deal-info">
+        <section id="deal-info" class="glass">
             <h2>${title}</h2>
             <p>${details}</p>
             ${source}
             <p class="take"><strong>What history suggests:</strong> ${summary}</p>
         </section>
         <div class="table-wrap">
-            <table>
+            <table class="data">
                 <thead><tr><th>Promise</th><th>Target</th><th>How past promises like this played out</th></tr></thead>
                 <tbody>${rows}</tbody>
             </table>
@@ -180,3 +180,13 @@ function pickRecentDeal() {
 }
 
 loadRecentDeals();
+
+// Arriving from the watchlist or homepage (check.html?a=...&b=...&since=...): search straight away
+(function () {
+    let params = new URLSearchParams(window.location.search);
+    if (params.get("a") && params.get("b")) {
+        document.getElementById("edgar-acquirer").value = params.get("a");
+        document.getElementById("edgar-target").value = params.get("b");
+        searchEdgar(params.get("since") || "");
+    }
+})();

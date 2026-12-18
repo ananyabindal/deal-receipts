@@ -1,0 +1,45 @@
+// Some of the biggest listed REITs (and REIT-style trusts) around the world.
+// "owns" sticks to what each company is known for, so it doesn't go out of date quickly.
+// Live prices come from /api/quotes; "Latest news" links show what each one is doing now.
+// ticker = Yahoo Finance symbol. lat/lng = head office, for the globe.
+
+const reits = [
+    { name: "Prologis", ticker: "PLD", city: "San Francisco", country: "United States", region: "US", lat: 37.79, lng: -122.4,
+      sector: "Industrial", owns: "Warehouses and distribution centres for online shopping and trade, across the Americas, Europe and Asia.",
+      onSite: { text: "Its takeovers of Liberty Property (2020) and Duke Realty (2022) are both on this site.", q: "Prologis" } },
+    { name: "Welltower", ticker: "WELL", city: "Toledo, Ohio", country: "United States", region: "US", lat: 41.65, lng: -83.54,
+      sector: "Healthcare", owns: "Senior housing and healthcare buildings in the US, Canada and the UK." },
+    { name: "American Tower", ticker: "AMT", city: "Boston", country: "United States", region: "US", lat: 42.36, lng: -71.06,
+      sector: "Towers", owns: "Cell towers that phone companies rent space on, across the Americas, Europe and Africa, plus data centres in the US." },
+    { name: "Equinix", ticker: "EQIX", city: "Redwood City, California", country: "United States", region: "US", lat: 37.49, lng: -122.24,
+      sector: "Data centres", owns: "Data centres where companies and cloud providers plug into each other, in dozens of cities worldwide." },
+    { name: "Digital Realty", ticker: "DLR", city: "Austin, Texas", country: "United States", region: "US", lat: 30.27, lng: -97.74,
+      sector: "Data centres", owns: "Data centres for cloud companies and AI computing, across North America, Europe, Asia and beyond." },
+    { name: "Simon Property Group", ticker: "SPG", city: "Indianapolis", country: "United States", region: "US", lat: 39.77, lng: -86.16,
+      sector: "Retail", owns: "Shopping malls and premium outlet centres, mostly in the US." },
+    { name: "Realty Income", ticker: "O", city: "San Diego", country: "United States", region: "US", lat: 32.72, lng: -117.16,
+      sector: "Net lease", owns: "Single-tenant shops, warehouses and other buildings on long leases in the US and Europe. Pays its dividend every month.",
+      onSite: { text: "Its takeovers of VEREIT (2021) and Spirit Realty (2024) are both on this site.", q: "Realty Income" } },
+    { name: "Public Storage", ticker: "PSA", city: "Glendale, California", country: "United States", region: "US", lat: 34.14, lng: -118.25,
+      sector: "Self-storage", owns: "Self-storage units across the US." },
+    { name: "VICI Properties", ticker: "VICI", city: "New York", country: "United States", region: "US", lat: 40.71, lng: -74.0,
+      sector: "Casinos", owns: "Casinos and resorts, including Caesars Palace in Las Vegas, leased long-term to the companies that run them." },
+    { name: "Goodman Group", ticker: "GMG.AX", city: "Sydney", country: "Australia", region: "Asia-Pacific", lat: -33.87, lng: 151.21,
+      sector: "Industrial", owns: "Warehouses and a growing pipeline of data centres, across Australia, Asia, Europe and the Americas." },
+    { name: "Link REIT", ticker: "0823.HK", city: "Hong Kong", country: "Hong Kong", region: "Asia-Pacific", lat: 22.32, lng: 114.17,
+      sector: "Retail", owns: "Shopping centres, car parks and offices in Hong Kong, mainland China, Australia, Singapore and the UK. Hong Kong's first REIT, listed in 2005." },
+    { name: "Nippon Building Fund", ticker: "8951.T", city: "Tokyo", country: "Japan", region: "Asia-Pacific", lat: 35.68, lng: 139.76,
+      sector: "Office", owns: "Office buildings, mostly in central Tokyo. One of Japan's first two REITs, listed in 2001." },
+    { name: "CapitaLand Integrated Commercial Trust", ticker: "C38U.SI", city: "Singapore", country: "Singapore", region: "Asia-Pacific", lat: 1.29, lng: 103.85,
+      sector: "Retail", owns: "Malls and offices in Singapore, plus a few office buildings in Germany and Australia." },
+    { name: "Embassy Office Parks REIT", ticker: "EMBASSY.NS", city: "Bengaluru", country: "India", region: "India", lat: 12.97, lng: 77.59,
+      sector: "Office", owns: "Office parks leased to global companies in major Indian cities, mostly Bengaluru. India's first listed REIT, in 2019." },
+    { name: "Segro", ticker: "SGRO.L", city: "London", country: "United Kingdom", region: "Europe", lat: 51.51, lng: -0.13,
+      sector: "Industrial", owns: "Warehouses and urban logistics sites in the UK and continental Europe, plus a data centre hub in Slough." },
+    { name: "Unibail-Rodamco-Westfield", ticker: "URW.PA", city: "Paris", country: "France", region: "Europe", lat: 48.86, lng: 2.35,
+      sector: "Retail", owns: "Large shopping destinations, many under the Westfield name, in Europe and the US." },
+    { name: "Canadian Apartment Properties REIT", ticker: "CAR-UN.TO", city: "Toronto", country: "Canada", region: "Canada & Mexico", lat: 43.65, lng: -79.38,
+      sector: "Residential", owns: "Rental apartments, mainly in Canada." },
+    { name: "Fibra Uno", ticker: "FUNO11.MX", city: "Mexico City", country: "Mexico", region: "Canada & Mexico", lat: 19.43, lng: -99.13,
+      sector: "Diversified", owns: "Malls, offices and industrial buildings across Mexico. Mexico's first FIBRA, its version of a REIT, listed in 2011." }
+];

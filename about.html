@@ -3,63 +3,84 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>How it works | Deal Receipts</title>
+    <title>Method | Deal Receipts</title>
     <meta name="description" content="How Deal Receipts records REIT merger promises and checks them against later filings, peers and the share price.">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="Deal Receipts">
-    <meta property="og:title" content="How it works | Deal Receipts">
+    <meta property="og:title" content="Method | Deal Receipts">
     <meta property="og:description" content="How Deal Receipts records REIT merger promises and checks them against later filings, peers and the share price.">
     <meta property="og:url" content="https://ananyabindal.github.io/deal-receipts/about.html">
-    <meta property="og:image" content="https://ananyabindal.github.io/deal-receipts/og-image-v3.png">
+    <meta property="og:image" content="https://ananyabindal.github.io/deal-receipts/og-image-v4.png">
     <meta property="og:image:width" content="2400">
     <meta property="og:image:height" content="1260">
     <meta property="og:image:alt" content="Deal Receipts: did REIT mergers keep their promises?">
     <meta name="twitter:card" content="summary_large_image">
-    <link rel="icon" href="favicon.svg" type="image/svg+xml">
-    <link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
-    <link rel="apple-touch-icon" href="apple-touch-icon.png">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <meta name="theme-color" content="#170C11">
+    <link rel="icon" href="favicon.svg?v=2" type="image/svg+xml">
+    <link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
+    <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
+    <link rel="preload" href="fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="style.css">
+    <script src="site.js"></script>
 </head>
-<body class="home">
-    <header class="hero hero-small">
-        <div class="wrap">
-            <nav class="nav">
-                <a class="brand" href="index.html">HOMEPAGE</a>
-                <span><a href="tracker.html">SCORECARD</a><a href="insights.html">INSIGHTS</a><a href="check.html">CHECK A DEAL</a><a href="about.html">HOW IT WORKS</a></span>
-            </nav>
-
-            <p class="eyebrow">HOW IT WORKS</p>
-            <h1>The method</h1>
-        </div>
-    </header>
-
-    <main class="wrap">
-        <section class="card method">
-            <p>Every major REIT acquisition comes with promises at announcement. Deal Receipts records those promises from the company's own press release and checks them against what the company reported after closing.</p>
-            <h3>Verdicts</h3>
-            <ul>
-                <li><strong>Hit:</strong> the company reported a result for the merger itself, at or above the low end of the promised range</li>
-                <li><strong>Miss:</strong> the company reported a result for the merger itself, below the low end</li>
-                <li><strong>Hit, not merger-specific:</strong> the company's overall per-share growth cleared the promise, but no figure isolates the merger, so the market and other deals may explain it</li>
-                <li><strong>Not disclosed:</strong> no figure for this promise appears in the results sources checked</li>
-                <li><strong>Pending:</strong> not researched yet</li>
-            </ul>
-            <h3>Two kinds of promise</h3>
-            <ul>
-                <li><strong>Per-share targets</strong> (FFO, AFFO, accretion) are checked using a proxy: reported per-share growth in the first full year after closing. That growth also reflects the market and other acquisitions, so these are marked "not merger-specific": consistent with the promise, not proof the deal delivered it. Where possible, a peer REIT's growth is shown for comparison.</li>
-                <li><strong>Dollar targets</strong> (synergies, cost savings, value creation) count as reported only if a specific figure appears in the sources linked on the deal.</li>
-            </ul>
-            <h3>How deep each deal is checked</h3>
-            <p>The original three deals (Prologis + Duke, Realty Income + Spirit, Extra Space + Life Storage) were checked against results releases, annual reports, earnings calls and peers. The other deals use the first full-year results release after closing. A deeper check could find disclosures this one missed.</p>
-            <h3>Stock performance</h3>
-            <p>Price return from the closing date vs VNQ (Vanguard Real Estate ETF), with live prices. Dividends are excluded, which understates returns for high-yield REITs.</p>
-            <h3>AI features</h3>
-            <p>"Check a deal" and the import tool use Gemini to draft promises from SEC filings. AI can make mistakes, which is why every extracted promise shows the sentence it came from. Nothing AI-drafted enters the curated dataset without being checked by hand.</p>
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="wrap">
+        <header class="topbar">
+            <a class="brand" href="index.html">Deal Receipts</a>
+            <nav class="menu" id="site-menu" aria-label="Main"><a href="index.html#deals">Deals</a><a href="tracker.html">Scorecard</a><a href="insights.html">Insights</a><a href="reits.html">REITs</a><a href="watchlist.html">Watchlist</a><a href="check.html">Check a deal</a><a href="about.html" aria-current="page">Method</a></nav>
+            <div class="controls">
+                <button class="switch" id="theme-btn" type="button" role="switch" aria-checked="false" aria-label="Light mode" title="Light mode"></button>
+                <button class="pill-btn" id="text-btn" type="button" aria-pressed="false" aria-label="Larger text">A+</button>
+                <button class="pill-btn menu-toggle" id="menu-btn" type="button" aria-expanded="false" aria-controls="site-menu">Menu</button>
+            </div>
+        </header>
+    </div>
+    <main id="main" class="wrap">
+        <section class="page-head">
+            <h1>Method</h1>
+            <p class="lede">How each promise is found, how it's matched to what was reported, and where the limits are.</p>
         </section>
+        <article class="prose" style="padding-bottom:60px">
+            <h2>What this site checks</h2>
+            <p>When two REITs announce a merger, the press release puts numbers on the deal: cost savings, higher earnings per share, value from development. Each numbered promise is recorded with the exact sentence it came from, then matched against what the company reported after closing.</p>
 
-        <footer>Built by <a href="https://www.linkedin.com/in/ananya-bindal-451401256" target="_blank">Ananya Bindal</a>. For research and learning only, not investment advice.</footer>
+            <h2>How each promise is judged</h2>
+            <ul class="verdict-list">
+                <li><span><span class="st ok"><span class="i" aria-hidden="true">✓</span>Confirmed</span></span><span>The company reported a number for this specific promise, and it met the target.</span></li>
+                <li><span><span class="st partial"><span class="i" aria-hidden="true">≈</span>Company-wide only</span></span><span>The company's overall earnings per share grew past the target, but it never said how much came from the merger, so the market or other deals may explain it. Where possible, a peer REIT's growth is shown for comparison.</span></li>
+                <li><span><span class="st none"><span class="i" aria-hidden="true">○</span>Not reported</span></span><span>No figure for this promise appears in the results, annual reports or calls checked.</span></li>
+                <li><span><span class="st miss"><span class="i" aria-hidden="true">✕</span>Missed</span></span><span>The company reported a number for this promise, and it fell short of the target. Global Net Lease's forecast for its quarterly AFFO per share is the one example so far.</span></li>
+            </ul>
+
+            <h2>Two kinds of promise</h2>
+            <p>Dollar promises, like synergies and cost savings, only count as reported if a specific figure appears in the company's own sources. Per-share promises, like accretion to FFO or AFFO, show up in quarterly results, but only for the whole company, which is why most of them can only ever be "company-wide only".</p>
+
+            <h2>How deep each deal is checked</h2>
+            <p>The first three deals (Prologis and Duke, Realty Income and Spirit, Extra Space and Life Storage) were checked against results releases, annual reports and earnings calls. The others use the first full-year results release or annual report after closing. A deeper check could find disclosures this one missed, so for those deals "not reported" means not reported in the sources linked on the deal. Each deal shows the month it was last checked.</p>
+
+            <h2>Peer comparisons</h2>
+            <p>A company's earnings per share can rise after a merger for reasons that have nothing to do with the deal, like a strong year for rents. So every per-share promise is shown next to a similar REIT that did no big merger that year, using the closest per-share measure that peer reports (FFO, Core FFO or AFFO). If both grew 5%, the merger probably wasn't the reason. Peers measure things slightly differently, so treat the gap as a rough guide, not an exact figure.</p>
+
+            <h2>When a promise names a company-wide figure</h2>
+            <p>Most per-share promises say the deal will be "accretive", which can't be checked exactly once the two companies are combined. A few name a specific figure for the combined company, like Global Net Lease's forecast of $0.42 AFFO per share for the fourth quarter of 2023. Those are checked directly against the reported number.</p>
+
+            <h2>Stock performance</h2>
+            <p>The buyer's total return from the closing date, meaning the share price change plus every dividend paid, is compared with VNQ's total return over the same dates. VNQ is a fund that holds most US REITs. Counting dividends matters for REITs, which pay out most of their profit: on price alone, a high-yield REIT like Realty Income looks worse than it is. Returns come from Yahoo Finance's dividend-adjusted prices and update daily. If that lookup fails, the site falls back to price-only returns and says so.</p>
+
+            <h2>AI features</h2>
+            <p>Check a deal and the import tool use Gemini to draft promises from SEC filings. AI can make mistakes, so every extracted promise shows the sentence it came from. Nothing AI-drafted enters the curated dataset without being checked by hand.</p>
+
+            <h2>Spotted something wrong?</h2>
+            <p>I'd genuinely like to know. <a href="https://www.linkedin.com/in/ananya-bindal-451401256" target="_blank" rel="noopener">Message me on LinkedIn</a>.</p>
+        </article>
     </main>
+    <div class="wrap">
+        <footer class="site-foot">
+            <span>Built by <a href="https://www.linkedin.com/in/ananya-bindal-451401256" target="_blank" rel="noopener">Ananya Bindal</a>. </span>
+            <span>For research and learning only, not investment advice.</span>
+        </footer>
+    </div>
     <script src="glossary.js"></script>
 </body>
 </html>

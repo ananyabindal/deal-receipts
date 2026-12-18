@@ -72,14 +72,15 @@ function corsHeaders(origin) {
     return {
         "Access-Control-Allow-Origin": origin,
         "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-        "Access-Control-Allow-Headers": "Content-Type",
-        "Vary": "Origin"
+        "Access-Control-Allow-Headers": "Content-Type"
     };
 }
 
 export default async (request) => {
-    const origin = request.headers.get("Origin") || "";
-    const allowed = ALLOWED_ORIGINS.includes(origin);
+    // This function only returns public market data, so any site may read it.
+    // (Netlify caches answers, so the permission must be the same for every visitor.)
+    const origin = "*";
+    const allowed = true;
     if (request.method === "OPTIONS") {
         return new Response(null, { status: 204, headers: allowed ? corsHeaders(origin) : {} });
     }

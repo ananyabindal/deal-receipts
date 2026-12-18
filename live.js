@@ -46,6 +46,30 @@ async function loadClosingPrices() {
     }
 }
 
+// Total return since closing (dividends reinvested) for every deal, plus VNQ over the same dates.
+// If this fails, pages fall back to price-only returns.
+async function loadTotalReturns() {
+    let items = [];
+    deals.forEach(function (deal) {
+        let date = toIsoDate(deal.closed);
+        if (deal.ticker && date) items.push(deal.ticker + ":" + date, "VNQ:" + date);
+    });
+    if (items.length === 0) return;
+    try {
+        let response = await fetch(API_BASE + "/api/total?items=" + [...new Set(items)].join(","));
+        if (!response.ok) throw new Error("total return service returned " + response.status);
+        let totals = await response.json();
+        deals.forEach(function (deal) {
+            let date = toIsoDate(deal.closed);
+            let own = totals[deal.ticker + ":" + date];
+            let index = totals["VNQ:" + date];
+            if (own && index) deal.totalReturn = { own: own.change, index: index.change };
+        });
+    } catch (error) {
+        console.log("Total returns unavailable, using price returns:", error.message);
+    }
+}
+
 let pricesLoaded = false;
 
 async function loadLivePrices() {
@@ -56,10 +80,12 @@ async function loadLivePrices() {
         }
     });
 
-    // Ask for today's prices and the closing prices at the same time
+    // Ask for today's prices, total returns and the closing prices at the same time
     let todayRequest = fetch(API_BASE + "/api/prices?symbols=" + symbols.join(","));
     todayRequest.catch(function () {});
+    let totalRequest = loadTotalReturns();
     await loadClosingPrices();
+    await totalRequest;
 
     try {
         let response = await todayRequest;

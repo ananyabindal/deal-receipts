@@ -3,9 +3,11 @@ function drawInsights() {
     let promiseTotal = rates.dollar.total + rates.pershare.total;
 
     let specificTotal = rates.dollar.specific + rates.pershare.specific;
-    document.getElementById("insight-intro").innerText =
-        "Across " + deals.length + " REIT mergers and " + promiseTotal + " checked promises, only " + specificTotal +
-        " was ever reported as the merger's own result. Company-wide earnings cleared " + rates.pershare.hit + " of " +
+    // Numbers only (nothing typed by a visitor), so innerHTML is safe here.
+    // Pink = promises, blue = reported, same as the homepage.
+    document.getElementById("insight-intro").innerHTML =
+        "Across " + deals.length + " REIT mergers, <span class=\"mark\">" + promiseTotal + " promises</span> were checked, and only <span class=\"mark ok\">" + specificTotal +
+        (specificTotal === 1 ? " was" : " were") + " ever reported</span> as the merger's own result. Reported earnings cleared " + rates.pershare.hit + " of " +
         rates.pershare.reported + " per-share targets, but that growth includes the market and other deals. Only " +
         pct(rates.dollar.reported, rates.dollar.total) + "% of dollar targets were reported at all.";
 
@@ -19,7 +21,7 @@ function drawInsights() {
         let big = kind === "dollar" ? r.reported + " of " + r.total : r.hit + " of " + r.reported;
         let bigLabel = kind === "dollar" ? "reported after closing" : "cleared on company-wide numbers";
         cards += `
-            <div class="receipt kind-receipt">
+            <div class="glass kind-receipt">
                 <div class="r-title">${title}</div>
                 <div class="r-date">${examples}</div>
                 <div class="r-big"><em>${big}</em></div>
@@ -43,15 +45,17 @@ function drawInsights() {
         let gap = stockGap(deal);
         if (gap !== null) {
             gaps.push(gap);
-            asOf = deal.performance.asOf;
+            if (deal.performance && deal.performance.asOf) asOf = deal.performance.asOf;
         }
     });
     let beat = gaps.filter(function (g) { return g >= 0; }).length;
     let med = median(gaps);
     document.getElementById("stock-summary").innerHTML = gaps.length === 0
         ? "No price data yet."
-        : `<strong>${beat} of ${gaps.length}</strong> acquirers' stocks have beaten VNQ since closing. The median acquirer is <strong>${med >= 0 ? "+" : ""}${med.toFixed(1)} percentage points</strong> vs the index (price return, dividends excluded).`;
+        : `<strong>${beat} of ${gaps.length}</strong> acquirers' stocks have beaten VNQ since closing. The median acquirer is <strong>${med >= 0 ? "+" : ""}${med.toFixed(1)} percentage points</strong> vs the index (${returnKind() === "total" ? "total return, dividends included" : "price return, dividends excluded"}).`;
     document.getElementById("prices-asof").innerText = asOf || "n/a";
+
+    drawGapChart();
 
     // By sector
     let sectors = {};
@@ -76,7 +80,7 @@ function drawInsights() {
         let m = median(s.gaps);
         let mText = m === null ? "N/A" : (m >= 0 ? "+" : "") + m.toFixed(1) + " pts";
         let mClass = m === null ? "" : (m >= 0 ? "up" : "down");
-        return `<tr><td>${safeText(name)}</td><td>${s.deals}</td><td>${s.promises}</td><td>${s.reported} (${pct(s.reported, s.promises)}%)</td><td class="${mClass}">${mText}</td></tr>`;
+        return `<tr><td data-label="Sector">${safeText(name)}</td><td data-label="Deals">${s.deals}</td><td data-label="Promises">${s.promises}</td><td data-label="Reported after closing">${s.reported} (${pct(s.reported, s.promises)}%)</td><td data-label="Median stock vs VNQ" class="${mClass}">${mText}</td></tr>`;
     }).join("");
 
     // Every deal, linking into the scorecard
@@ -92,11 +96,11 @@ function drawInsights() {
         let gText = gap === null ? "N/A" : (gap >= 0 ? "+" : "") + gap.toFixed(1) + " pts";
         let gClass = gap === null ? "" : (gap >= 0 ? "up" : "down");
         return `<tr>
-            <td><a href="tracker.html?deal=${i}">${safeText(deal.acquirer)} + ${safeText(deal.target)}</a></td>
-            <td>${safeText(deal.closed)}</td>
-            <td>${checked}</td>
-            <td>${reported} of ${checked}</td>
-            <td class="${gClass}">${gText}</td>
+            <td data-label="Deal"><a href="tracker.html?deal=${i}">${safeText(deal.acquirer)} + ${safeText(deal.target)}</a></td>
+            <td data-label="Closed">${safeText(deal.closed)}</td>
+            <td data-label="Promises">${checked}</td>
+            <td data-label="Reported">${reported} of ${checked}</td>
+            <td data-label="Stock vs VNQ" class="${gClass}">${gText}</td>
         </tr>`;
     }).join("");
 }
@@ -128,3 +132,43 @@ async function renderInsights() {
 }
 
 renderInsights();
+
+// One bar per deal: how far the buyer's stock is ahead of (right) or behind (left) VNQ since closing.
+// Sorted best to worst. Each row links to the deal's scorecard; hover or focus shows the two returns.
+function drawGapChart() {
+    let rows = deals.map(function (deal, i) {
+        let r = dealReturns(deal);
+        let gap = r ? r.own - r.index : null;
+        return gap === null || isNaN(gap) ? null : { i: i, deal: deal, gap: gap, own: r.own, index: r.index };
+    }).filter(Boolean).sort(function (a, b) { return b.gap - a.gap; });
+
+    document.getElementById("gc-note").textContent = "Each bar is one deal: the buyer's return since closing minus VNQ's over the same dates, " +
+        (returnKind() === "total" ? "with dividends included." : "on share price alone (dividends left out).") + " Tap a bar to open that deal.";
+
+    let box = document.getElementById("gap-chart");
+    if (rows.length === 0) { box.innerHTML = ""; return; }
+    let max = Math.max.apply(null, rows.map(function (r) { return Math.abs(r.gap); }));
+
+    function signed(n) { return (n >= 0 ? "+" : "−") + Math.abs(n).toFixed(1); }
+
+    let firstDown = rows.findIndex(function (r) { return r.gap < 0; });
+    box.innerHTML = `<div class="gc-axis" aria-hidden="true"><span>Behind VNQ</span><span>Ahead of VNQ</span></div>` +
+        rows.map(function (r, n) {
+            // On phones the chart splits into two plain lists; these headings only show there
+            let heading = "";
+            if (n === 0 && r.gap >= 0) heading = `<p class="gc-group" aria-hidden="true">Ahead of VNQ</p>`;
+            if (n === firstDown) heading = `<p class="gc-group" aria-hidden="true">Behind VNQ</p>`;
+            let share = (Math.abs(r.gap) / max).toFixed(3); // 0 to 1; CSS turns it into a width
+            let side = r.gap >= 0 ? "up" : "down";
+            let name = safeText(r.deal.acquirer) + " + " + safeText(r.deal.target);
+            let detail = `Buyer ${signed(r.own)}%, VNQ ${signed(r.index)}% since closing`;
+            return heading + `<a class="gc-row ${side}" href="tracker.html?deal=${r.i}" aria-label="${name}: ${signed(r.gap)} points vs VNQ. ${detail}">
+                <span class="gc-name">${name}</span>
+                <span class="gc-track">
+                    <span class="gc-bar" style="--w:${share}"></span>
+                    <span class="gc-val ${side}" style="--w:${share}">${signed(r.gap)} pts</span>
+                </span>
+                <span class="gc-tip" aria-hidden="true">${detail}</span>
+            </a>`;
+        }).join("");
+}

@@ -12,6 +12,7 @@ const GLOSSARY = [
     { term: "VNQ", match: /\bVNQ\b/, text: "VNQ is the Vanguard Real Estate ETF, a fund that owns shares in most US REITs, so this site uses it as the benchmark each stock is compared against." },
     { term: "percentage points", match: /\b(percentage points|pts)\b/, text: "Percentage points (pts) measure the gap between two percentages, so if a stock rose 20% while the index rose 15%, the stock beat the index by 5 points." },
     { term: "not merger-specific", match: /not merger-specific/, text: "Not merger-specific means the company's total earnings grew enough to meet the promise, but it never said how much of that growth came from the merger, so the wider market or other deals may explain it." },
+    { term: "company-wide only", match: /[Cc]ompany-wide only/, text: "The company's total earnings grew enough to meet the promise, but it never said how much of that growth came from the merger, so the wider market or other deals may explain it." },
     { term: "price return", match: /\b[Pp]rice return\b/, text: "Price return is the change in a stock's price on its own, without adding the dividends paid along the way." },
     { term: "8-K and 425", match: /\b8-K\b/, text: "8-K and 425 are SEC filings: companies file an 8-K to announce major news and a 425 for communications about a merger, which is where announcement press releases are published." }
 ];
@@ -45,7 +46,7 @@ function addGlossary() {
             acceptNode: function (node) {
                 let el = node.parentElement;
                 while (el && el !== document.body) {
-                    if (SKIP_TAGS.includes(el.tagName) || el.id === "tip" || el.offsetParent === null && el.tagName !== "BODY" && getComputedStyle(el).position !== "fixed") {
+                    if (SKIP_TAGS.includes(el.tagName) || el.id === "tip" || (el.classList && (el.classList.contains("st") || el.classList.contains("gap-num") || el.classList.contains("no-gloss"))) || el.offsetParent === null && el.tagName !== "BODY" && getComputedStyle(el).position !== "fixed") {
                         return NodeFilter.FILTER_REJECT;
                     }
                     el = el.parentElement;

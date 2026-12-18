@@ -35,10 +35,30 @@ function statsPercentChange(start, end) {
     return ((end - start) / start) * 100;
 }
 
-function stockGap(deal) {
+// The buyer's return and VNQ's since closing, in %.
+// Prefers total return (dividends included, from /api/total); falls back to price only.
+function dealReturns(deal) {
+    if (deal.totalReturn) {
+        return { own: deal.totalReturn.own, index: deal.totalReturn.index, kind: "total" };
+    }
     let perf = deal.performance;
     if (!perf) return null;
-    return statsPercentChange(perf.priceClose, perf.priceNow) - statsPercentChange(perf.indexClose, perf.indexNow);
+    return {
+        own: statsPercentChange(perf.priceClose, perf.priceNow),
+        index: statsPercentChange(perf.indexClose, perf.indexNow),
+        kind: "price"
+    };
+}
+
+function stockGap(deal) {
+    let r = dealReturns(deal);
+    return r ? r.own - r.index : null;
+}
+
+// "dividends included" or "price only", for labels. Total if every scored deal has it.
+function returnKind() {
+    let kinds = deals.map(dealReturns).filter(Boolean).map(function (r) { return r.kind; });
+    return kinds.length > 0 && kinds.every(function (k) { return k === "total"; }) ? "total" : "price";
 }
 
 function median(numbers) {
@@ -87,4 +107,50 @@ function fmtValue(n, unit) {
 function fmtTarget(p) {
     if (p.low === p.high) return fmtValue(p.low, p.unit);
     return fmtValue(p.low, p.unit) + " to " + fmtValue(p.high, p.unit);
+}
+
+// ---------- Status labels: an icon and words, so colour is never the only signal ----------
+const STATUS = {
+    confirmed:   { cls: "ok",      icon: "✓", one: "Confirmed",          many: "confirmed" },
+    companyWide: { cls: "partial", icon: "≈", one: "Company-wide only",  many: "company-wide only" },
+    notReported: { cls: "none",    icon: "○", one: "Not reported",       many: "not reported" },
+    missed:      { cls: "miss",    icon: "✕", one: "Missed",             many: "missed" },
+    pending:     { cls: "pending", icon: "…", one: "Not checked yet",    many: "not checked yet" }
+};
+
+function statusKey(verdict) {
+    if (verdict === "Hit") return "confirmed";
+    if (verdict === "Miss") return "missed";
+    if (verdict.startsWith("Hit") || verdict.startsWith("Miss")) return "companyWide";
+    if (verdict === "Not disclosed") return "notReported";
+    return "pending";
+}
+
+function badge(key, count) {
+    let s = STATUS[key];
+    let text = count === undefined ? s.one : count + " " + s.many;
+    return `<span class="st ${s.cls}"><span class="i" aria-hidden="true">${s.icon}</span>${text}</span>`;
+}
+
+function verdictBadge(verdict) {
+    return badge(statusKey(verdict));
+}
+
+function dealCounts(deal) {
+    let c = { confirmed: 0, companyWide: 0, notReported: 0, missed: 0, pending: 0 };
+    deal.promises.forEach(function (p) { c[statusKey(statsVerdict(p))]++; });
+    return c;
+}
+
+function countBadges(counts) {
+    return ["confirmed", "companyWide", "missed", "notReported", "pending"]
+        .filter(function (k) { return counts[k] > 0; })
+        .map(function (k) { return badge(k, counts[k]); })
+        .join("");
+}
+
+function dealGapText(deal) {
+    let gap = stockGap(deal);
+    if (gap === null) return { text: "No price data", cls: "" };
+    return { text: (gap >= 0 ? "+" : "−") + Math.abs(gap).toFixed(1) + " pts", cls: gap >= 0 ? "up" : "down", gap: gap };
 }

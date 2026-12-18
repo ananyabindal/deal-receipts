@@ -23,94 +23,72 @@ function getVerdict(p) {
     return statsVerdict(p);
 }
 
+// The take, with its one key phrase highlighted so a skim still gets the point
+function takeHtml(deal) {
+    let text = safeText(deal.take);
+    if (!deal.takeKey) return text;
+    let key = safeText(deal.takeKey);
+    return text.replace(key, '<span class="mark">' + key + "</span>");
+}
+
 function showDeal(deal) {
-    let details = [];
-    if (deal.announced) {
-        details.push("Announced " + deal.announced);
-    }
-    if (deal.closed) {
-        details.push("Closed " + deal.closed);
-    }
-    if (deal.value) {
-        details.push(deal.value);
-    }
-    if (deal.exchangeRatio) {
-        details.push(deal.exchangeRatio);
-    }
+    let facts = [];
+    if (deal.announced) facts.push("Announced " + deal.announced + ".");
+    if (deal.closed) facts.push("Closed " + deal.closed + ".");
+    if (deal.checked) facts.push("Last checked " + deal.checked + ".");
+    if (deal.value) facts.push(deal.value + ".");
+    if (deal.exchangeRatio) facts.push(deal.exchangeRatio + ".");
 
-    let sourceLink = "";
-    if (deal.source) {
-        sourceLink = `<p><a href="${deal.source}" target="_blank">Source: announcement press release</a></p>`;
-    }
-    if (deal.resultsSource) {
-    sourceLink += `<p><a href="${deal.resultsSource}" target="_blank">Source: post-close results</a></p>`;
-    }
-
-    let takeText = "";
-    if (deal.take) {
-        takeText = `<p class="take"><strong>Our take:</strong> ${deal.take}</p>`;
-    }
+    let sources = "";
+    if (deal.source) sources += `<a href="${safeText(deal.source)}" target="_blank" rel="noopener">Announcement press release ↗</a>`;
+    if (deal.resultsSource) sources += `<a href="${safeText(deal.resultsSource)}" target="_blank" rel="noopener">Results after closing ↗</a>`;
 
     document.getElementById("deal-info").innerHTML = `
-        <h2>${deal.acquirer} acquires ${deal.target}</h2>
-        <p>${details.join(" | ")}</p>
-        ${sourceLink}
-        ${takeText}
+        <h2>${safeText(deal.acquirer)} + ${safeText(deal.target)}</h2>
+        ${deal.summary ? `<p class="summary-line">${safeText(deal.summary)}</p>` : ""}
+        ${deal.take ? `<p class="take"><strong>My take:</strong> ${takeHtml(deal)}</p>` : ""}
+        <div class="tally">${countBadges(dealCounts(deal))}</div>
+        <p class="facts">${safeText(facts.join(" "))}</p>
+        ${sources ? `<div class="sources">${sources}</div>` : ""}
     `;
 }
 
 function showPromises(deal) {
     let rows = "";
-    let hits = 0;
-    let checked = 0;
-    let specific = 0;
-    let notDisclosed = 0;
+    let counts = dealCounts(deal);
 
     deal.promises.forEach(function (p) {
         let verdict = getVerdict(p);
 
-        if (verdictReported(verdict)) {
-            checked = checked + 1;
-        }
-        if (verdict.startsWith("Hit")) {
-            hits = hits + 1;
-        }
-        if (verdict === "Hit" || verdict === "Miss") {
-            specific = specific + 1;
-        }
-        if (verdict === "Not disclosed") {
-        notDisclosed = notDisclosed + 1;
-        }
-        
         let actualText = "Not checked yet";
         if (verdict === "Not disclosed") {
-            actualText = "Not reported";
-        } else if (p.actual !== null) {
+            actualText = "No figure given";
+        } else if (p.actual !== null && p.actual !== undefined) {
             actualText = formatValue(p.actual, p.unit);
         }
 
         let peerText = "";
         if (p.peer) {
-        let gap = p.ownChange - p.peer.change;
-        let sign = gap >= 0 ? "+" : "";
-        peerText = `<span class="peer">${sign}${gap.toFixed(1)} pts vs ${p.peer.name}</span>`;
+            let gap = p.ownChange - p.peer.change;
+            let sign = gap >= 0 ? "+" : "−";
+            peerText = `<span class="peer">${sign}${Math.abs(gap).toFixed(1)} pts vs ${safeText(p.peer.name)}</span>`;
         }
 
         rows += `
             <tr>
-                <td>${p.name}</td>
-                <td>${formatTarget(p)}</td>
-                <td>${actualText}</td>
-                <td class="${verdictClass(verdict)}">${verdict}${peerText}</td>
-                <td class="note">${p.note || ""}</td>
-            </tr>
-            `;
+                <td data-label="Promise">${safeText(p.name)}</td>
+                <td data-label="Target">${formatTarget(p)}</td>
+                <td data-label="Reported">${actualText}</td>
+                <td data-label="Result">${verdictBadge(verdict)}${peerText}</td>
+                <td class="note" data-label="Notes">${safeText(p.note || "")}</td>
+            </tr>`;
     });
 
-    document.getElementById("promises").innerHTML = rows;
-    document.getElementById("score").innerText =
-        "Score: " + hits + " of " + checked + " checked promises met | " + specific + " measured on the merger itself | " +
-        notDisclosed + " not reported (" + deal.promises.length + " total)";
+    document.getElementById("promises").innerHTML = rows ||
+        `<tr><td colspan="5" class="empty">No promises recorded yet.</td></tr>`;
+    document.getElementById("score").textContent =
+        deal.promises.length + " promises: " + counts.confirmed + " confirmed, " + counts.companyWide + " company-wide only, " +
+        counts.notReported + " not reported.";
 }
 
 function fillPicker() {
@@ -118,7 +96,7 @@ function fillPicker() {
     deals.forEach(function (deal, i) {
         options += `<option value="${i}">${deal.acquirer} + ${deal.target}</option>`;
     });
-    options += `<option value="new">+ Add a new deal</option>`;
+    options += `<option value="new">Add a deal of your own…</option>`;
     document.getElementById("deal-picker").innerHTML = options;
 }
 
@@ -155,19 +133,41 @@ function percentChange(start, end) {
     return ((end - start) / start) * 100;
 }
 
-function performanceText(acquirer, priceClose, priceNow, indexClose, indexNow) {
-    let stockReturn = percentChange(priceClose, priceNow);
-    let indexReturn = percentChange(indexClose, indexNow);
-    let gap = stockReturn - indexReturn;
+function signed(n) {
+    return (n >= 0 ? "+" : "−") + Math.abs(n).toFixed(1) + "%";
+}
 
-    let verdict = "";
-    if (gap >= 0) {
-        verdict = "beat the index by " + gap.toFixed(1) + " percentage points";
-    } else {
-        verdict = "lagged the index by " + Math.abs(gap).toFixed(1) + " percentage points";
+function drawPerformance(acquirer, priceClose, priceNow, indexClose, indexNow, asOf, totals) {
+    // totals = { own, index } in % when total returns (dividends included) are available
+    let stockReturn = totals ? totals.own : percentChange(priceClose, priceNow);
+    let indexReturn = totals ? totals.index : percentChange(indexClose, indexNow);
+    let gap = stockReturn - indexReturn;
+    let basis = document.getElementById("perf-basis");
+    if (basis) {
+        basis.textContent = totals
+            ? "Total return: share price change plus dividends paid, for both the buyer and VNQ."
+            : "Price return only, so dividends are left out. That understates returns for high-yield REITs.";
     }
 
-    return acquirer + ": " + stockReturn.toFixed(1) + "% vs VNQ " + indexReturn.toFixed(1) + "%. It " + verdict + ".";
+    document.getElementById("perf-stock").textContent = signed(stockReturn);
+    document.getElementById("perf-index").textContent = signed(indexReturn);
+    let gapBox = document.getElementById("perf-gap");
+    gapBox.textContent = (gap >= 0 ? "+" : "−") + Math.abs(gap).toFixed(1) + " pts";
+    gapBox.className = "big " + (gap >= 0 ? "up" : "down");
+
+    let verdict = gap >= 0
+        ? "beat the REIT index by " + gap.toFixed(1) + " percentage points"
+        : "trailed the REIT index by " + Math.abs(gap).toFixed(1) + " percentage points";
+    document.getElementById("perf-result").textContent =
+        acquirer + "'s shares " + verdict + " since the deal closed." + (asOf ? " Prices as of " + asOf + "." : "");
+}
+
+function clearPerformance(message) {
+    ["perf-stock", "perf-index", "perf-gap"].forEach(function (id) {
+        document.getElementById(id).textContent = "–";
+    });
+    document.getElementById("perf-gap").className = "big";
+    document.getElementById("perf-result").textContent = message || "";
 }
 
 function comparePerformance() {
@@ -175,32 +175,32 @@ function comparePerformance() {
     let priceNow = Number(document.getElementById("price-now").value);
     let indexClose = Number(document.getElementById("index-close").value);
     let indexNow = Number(document.getElementById("index-now").value);
-    let result = document.getElementById("perf-result");
 
     if (priceClose <= 0 || priceNow <= 0 || indexClose <= 0 || indexNow <= 0) {
-        result.innerText = "Please fill in all four numbers.";
+        document.getElementById("perf-result").textContent = "Fill in all four prices to recalculate.";
         return;
     }
 
     let deal = deals[Number(document.getElementById("deal-picker").value)];
-        result.innerText = performanceText(deal.acquirer, priceClose, priceNow, indexClose, indexNow);
+    drawPerformance(deal.acquirer, priceClose, priceNow, indexClose, indexNow, "");
 }
 
 function showPerformance(deal) {
     let perf = deal.performance;
-    let result = document.getElementById("perf-result");
-
-    if (perf) {
+    if (perf || deal.totalReturn) {
+        perf = perf || { priceClose: "", priceNow: "", indexClose: "", indexNow: "", asOf: "" };
         document.getElementById("price-close").value = perf.priceClose;
         document.getElementById("price-now").value = perf.priceNow;
         document.getElementById("index-close").value = perf.indexClose;
         document.getElementById("index-now").value = perf.indexNow;
-        result.innerText = performanceText(deal.acquirer, perf.priceClose, perf.priceNow, perf.indexClose, perf.indexNow) + " Prices as of " + perf.asOf + ".";
+        drawPerformance(deal.acquirer, perf.priceClose, perf.priceNow, perf.indexClose, perf.indexNow, perf.asOf, deal.totalReturn || null);
+        let asof = document.getElementById("prices-asof");
+        if (asof) asof.textContent = perf.asOf;
     } else {
         ["price-close", "price-now", "index-close", "index-now"].forEach(function (id) {
             document.getElementById(id).value = "";
         });
-        result.innerText = "";
+        clearPerformance(deal.ticker ? "Prices for " + deal.ticker + " aren't available yet." : "Add the buyer's ticker to see stock performance, or try your own numbers below.");
     }
 }
 
