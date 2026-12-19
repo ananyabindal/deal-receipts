@@ -118,7 +118,7 @@ function showExtracted() {
         return;
     }
 
-    setStatus("Found " + extractedPromises.length + " promises. Check each one against its quote, untick anything wrong, then review the deal details below and click Add deal.");
+    setStatus("Found " + extractedPromises.length + (extractedPromises.length === 1 ? " promise." : " promises.") + " Check each one against its quote, untick anything wrong, then review the deal details below and click Add deal.");
     box.innerHTML = extractedPromises.map(function (p, i) {
         return `
             <label class="extracted-item">

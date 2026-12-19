@@ -105,8 +105,19 @@ function showPromises(deal) {
     document.getElementById("promises").innerHTML = rows ||
         `<tr><td colspan="5" class="empty">No promises recorded yet.</td></tr>`;
     document.getElementById("score").textContent =
-        deal.promises.length + " promises: " + counts.confirmed + " confirmed, " + counts.companyWide + " company-wide only, " +
-        counts.notReported + " not reported.";
+        scoreLine(deal.promises.length, counts);
+}
+
+// "2 promises: 1 confirmed, 1 missed." Every bucket that has a promise is named, so the parts add up
+function scoreLine(n, counts) {
+    let parts = [
+        [counts.confirmed, "confirmed"],
+        [counts.companyWide, "company-wide only"],
+        [counts.missed, "missed"],
+        [counts.notReported, "not reported"],
+        [counts.pending, "not checked yet"]
+    ].filter(function (x) { return x[0] > 0; }).map(function (x) { return x[0] + " " + x[1]; });
+    return n + (n === 1 ? " promise" : " promises") + (parts.length ? ": " + parts.join(", ") : "") + ".";
 }
 
 function fillPicker() {
@@ -179,7 +190,7 @@ function drawPerformance(acquirer, priceClose, priceNow, indexClose, indexNow, a
         ? "beat the REIT index by " + gap.toFixed(1) + " percentage points"
         : "trailed the REIT index by " + Math.abs(gap).toFixed(1) + " percentage points";
     document.getElementById("perf-result").textContent =
-        acquirer + "'s shares " + verdict + " since the deal closed." + (asOf ? " Prices as of " + asOf + "." : "");
+        acquirer + "'s shares " + verdict + " since the deal closed." + (asOf ? " Figures as of " + asOf + "." : "");
 }
 
 function clearPerformance(message) {
@@ -198,16 +209,30 @@ function comparePerformance() {
     let indexClose = Number(document.getElementById("index-close").value);
     let indexNow = Number(document.getElementById("index-now").value);
 
+    let out = document.getElementById("perf-custom");
     if (priceClose <= 0 || priceNow <= 0 || indexClose <= 0 || indexNow <= 0) {
-        document.getElementById("perf-result").textContent = "Fill in all four prices to recalculate.";
+        out.hidden = false;
+        out.textContent = "Fill in all four prices to recalculate.";
         return;
     }
 
-    let deal = deals[Number(document.getElementById("deal-picker").value)];
-    drawPerformance(deal.acquirer, priceClose, priceNow, indexClose, indexNow, "");
+    // Shown under the calculator, so the receipt's own figure above never changes
+    let own = percentChange(priceClose, priceNow);
+    let index = percentChange(indexClose, indexNow);
+    let gap = own - index;
+    out.hidden = false;
+    out.innerHTML = `<b>With your numbers:</b> buyer ${signed(own)}, VNQ ${signed(index)}, so
+        <span class="${gap >= 0 ? "up" : "down"}">${(gap >= 0 ? "+" : "−") + Math.abs(gap).toFixed(1)} pts</span> ${gap >= 0 ? "ahead of" : "behind"} the index.
+        <span class="pc-note">Price only, so dividends are left out. The figure above stays as the receipt.</span>`;
+}
+
+function clearCustom() {
+    let out = document.getElementById("perf-custom");
+    if (out) { out.hidden = true; out.textContent = ""; }
 }
 
 function showPerformance(deal) {
+    clearCustom();
     let perf = deal.performance;
     let totals = deal.totalReturn || deal.totalSnapshot || null;
     if (perf || totals) {
@@ -216,8 +241,8 @@ function showPerformance(deal) {
         document.getElementById("price-now").value = perf.priceNow;
         document.getElementById("index-close").value = perf.indexClose;
         document.getElementById("index-now").value = perf.indexNow;
-        drawPerformance(deal.acquirer, perf.priceClose, perf.priceNow, perf.indexClose, perf.indexNow, perf.asOf, totals);
         let asOfText = deal.totalReturn ? (perf.asOf || "today") : (deal.totalSnapshot ? deal.totalSnapshot.asOf : perf.asOf);
+        drawPerformance(deal.acquirer, perf.priceClose, perf.priceNow, perf.indexClose, perf.indexNow, asOfText, totals);
         let asof = document.getElementById("prices-asof");
         if (asof) asof.textContent = asOfText;
         let upd = document.getElementById("deal-updated");

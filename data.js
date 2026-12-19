@@ -38,7 +38,7 @@ let deals = [
         source: "https://www.sec.gov/Archives/edgar/data/726728/000110465923112361/tm2329370d1_ex99-1.htm",
         resultsSource: "https://www.sec.gov/Archives/edgar/data/726728/000072672825000049/o-991q42024.htm",
         performance: { priceClose: 59.22, priceNow: 58.28, indexClose: 85.32, indexNow: 95.6, asOf: "December 17, 2026" },
-        take: "Best fundamentals of the three: AFFO per share up 4.8%, about 2 pts ahead of NNN REIT and close to the promised 2.5%. Its stock has still trailed VNQ since closing, even counting its big dividend. Delivered on paper, not yet in the share price.",
+        take: "Solid on fundamentals: AFFO per share up 4.8%, about 2 pts ahead of NNN REIT and close to the promised 2.5%. Its stock has still trailed VNQ since closing, even counting its big dividend. Delivered on paper, not yet in the share price.",
         takeKey: "Delivered on paper, not yet in the share price.",
         promises: [
             { name: "Annualized AFFO per share accretion (over)", low: 2.5, high: 2.5, unit: "%", actual: 4.8, ownChange: 4.8, peer: { name: "NNN REIT", change: 2.8 }, note: "FY2024 vs FY2023 AFFO/share: $4.19 vs $4.00. Also bought other properties in 2024, so not all Spirit. The ~2 pt lead over NNN REIT is a bit short of the 2.5% promised" },
