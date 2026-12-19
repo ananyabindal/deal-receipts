@@ -84,7 +84,24 @@ function drawInsights() {
         let m = median(s.gaps);
         let mText = m === null ? "N/A" : (m >= 0 ? "+" : "") + m.toFixed(1) + " pts";
         let mClass = m === null ? "" : (m >= 0 ? "up" : "down");
-        return `<tr><td data-label="Sector">${safeText(name)}</td><td data-label="Deals">${s.deals}</td><td data-label="Promises">${s.promises}</td><td data-label="Reported after closing">${s.reported} (${pct(s.reported, s.promises)}%)</td><td data-label="Median stock vs VNQ" class="${mClass}">${mText}</td></tr>`;
+        return `<tr><td data-label="Sector">${safeText(name)}</td><td data-label="Deals">${s.deals}</td><td data-label="Promises">${s.promises}</td>
+            <td data-label="Reported after closing" data-v="${s.promises ? s.reported / s.promises : 0}">${cellBar(s.reported, s.promises)}</td>
+            <td data-label="Median stock vs VNQ" data-v="${m === null ? "" : m}">${cellGap(m)}</td></tr>`;
+    }).join("");
+    sortTable(document.getElementById("sector-rows").closest("table"));
+
+    // Phones: By sector as a bar per sector (share of promises reported), stock gap alongside
+    document.getElementById("sector-bars").innerHTML = Object.keys(sectors).sort(function (a, b) {
+        return sectors[b].reported / Math.max(1, sectors[b].promises) - sectors[a].reported / Math.max(1, sectors[a].promises);
+    }).map(function (name) {
+        let s = sectors[name];
+        let m = median(s.gaps);
+        let mText = m === null ? "" : (m >= 0 ? "+" : "−") + Math.abs(m).toFixed(1) + " pts vs VNQ";
+        return `<div class="bl-row">
+            <div class="bl-top"><span><b>${safeText(name)}</b> ${s.deals} deal${s.deals > 1 ? "s" : ""}</span><span>${s.reported} of ${s.promises} reported</span></div>
+            <div class="bl-track"><div class="bl-fill" style="width:${pct(s.reported, s.promises)}%"></div></div>
+            ${mText ? `<div class="bl-note ${m >= 0 ? "up" : "down"}">Median stock ${mText}</div>` : ""}
+        </div>`;
     }).join("");
 
     // Every deal, linking into the scorecard
@@ -101,11 +118,33 @@ function drawInsights() {
         let gClass = gap === null ? "" : (gap >= 0 ? "up" : "down");
         return `<tr>
             <td data-label="Deal"><a href="tracker.html?deal=${i}">${safeText(deal.acquirer)} + ${safeText(deal.target)}</a></td>
-            <td data-label="Closed">${safeText(deal.closed)}</td>
+            <td data-label="Closed" data-v="${Date.parse(deal.closed) || 0}">${safeText(deal.closed)}</td>
             <td data-label="Promises">${checked}</td>
-            <td data-label="Reported">${reported} of ${checked}</td>
-            <td data-label="Stock vs VNQ" class="${gClass}">${gText}</td>
+            <td data-label="Reported" data-v="${checked ? reported / checked : 0}">${cellBar(reported, checked)}</td>
+            <td data-label="Stock vs VNQ" data-v="${gap === null ? "" : gap}">${cellGap(gap)}</td>
         </tr>`;
+    }).join("");
+    sortTable(document.getElementById("deal-rows").closest("table"));
+
+    // Phones: every deal as a small card with a 2x2 grid
+    document.getElementById("deal-cards").innerHTML = deals.map(function (deal, i) {
+        let checked = 0, reported = 0;
+        deal.promises.forEach(function (p) {
+            let v = statsVerdict(p);
+            if (v !== "Pending") checked++;
+            if (verdictReported(v)) reported++;
+        });
+        let gap = stockGap(deal);
+        let gText = gap === null ? "N/A" : (gap >= 0 ? "+" : "−") + Math.abs(gap).toFixed(1) + " pts";
+        return `<a class="kv-card" href="tracker.html?deal=${i}">
+            <span class="kv-title">${safeText(deal.acquirer)} + ${safeText(deal.target)}</span>
+            <span class="kv-grid">
+                <span><small>Closed</small>${safeText(deal.closed)}</span>
+                <span><small>Promises</small>${checked}</span>
+                <span><small>Reported</small>${reported} of ${checked}</span>
+                <span><small>Stock vs VNQ</small><b class="${gap === null ? "" : gap >= 0 ? "up" : "down"}">${gText}</b></span>
+            </span>
+        </a>`;
     }).join("");
 }
 
@@ -190,3 +229,17 @@ function drawGapChart() {
     }, { threshold: 0.35 });
     watcher.observe(box);
 })();
+
+// Small bars inside table cells, so a column can be scanned without reading every number
+function cellBar(part, whole) {
+    let share = whole ? part / whole : 0;
+    return `<span class="ib"><span class="ib-t" aria-hidden="true"><span class="ib-f" style="width:${Math.round(share * 100)}%"></span></span>${part} of ${whole}</span>`;
+}
+
+function cellGap(gap) {
+    if (gap === null || isNaN(gap)) return "N/A";
+    let w = Math.min(50, Math.abs(gap) / 40 * 50); // the bar is full at 40 points
+    let side = gap >= 0 ? "left:50%" : "right:50%";
+    let cls = gap >= 0 ? "up" : "down";
+    return `<span class="dg"><span class="dg-z" aria-hidden="true"><span class="dg-f ${cls}" style="${side};width:${w.toFixed(1)}%"></span></span><span class="${cls}">${gap >= 0 ? "+" : "−"}${Math.abs(gap).toFixed(1)} pts</span></span>`;
+}

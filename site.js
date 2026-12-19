@@ -87,6 +87,17 @@ document.addEventListener("DOMContentLoaded", function () {
 function setUpHeader() {
     var header = document.getElementById("site-header");
     if (!header) return;
+    // Phones: a floating Menu button, always within thumb reach, opens the full menu at the top
+    var fab = document.getElementById("fab-menu");
+    if (fab) fab.addEventListener("click", function () {
+        header.classList.remove("tucked");
+        var bar = header.querySelector(".topbar");
+        bar.classList.add("open");
+        var btn = document.getElementById("menu-btn");
+        if (btn) btn.setAttribute("aria-expanded", "true");
+        var first = header.querySelector(".menu a");
+        if (first) first.focus({ preventScroll: true });
+    });
     var lastY = window.scrollY;
     function show() { header.classList.remove("tucked"); }
     function hide() {
@@ -106,3 +117,40 @@ function setUpHeader() {
     }, { passive: true });
     header.addEventListener("focusin", show);
 }
+
+// ---------- Sortable tables ----------
+// Headings with a .th-sort button sort the rows below by that column.
+// Cells can carry data-v (a number or text) to sort by; otherwise their text is used.
+function sortTable(table) {
+    var key = table.dataset.sortKey, dir = table.dataset.sortDir;
+    if (key === undefined) return;
+    var btn = table.querySelector('.th-sort[data-key="' + key + '"]');
+    var numeric = btn && btn.dataset.kind !== "text";
+    var body = table.tBodies[0];
+    var rows = Array.prototype.slice.call(body.rows);
+    function value(row) {
+        var cell = row.cells[Number(key)];
+        if (!cell) return numeric ? -Infinity : "";
+        var v = cell.dataset.v !== undefined ? cell.dataset.v : cell.textContent.trim();
+        return numeric ? (v === "" || isNaN(Number(v)) ? -Infinity : Number(v)) : v.toLowerCase();
+    }
+    rows.sort(function (a, b) {
+        var x = value(a), y = value(b);
+        var c = numeric ? x - y : (x < y ? -1 : x > y ? 1 : 0);
+        return dir === "asc" ? c : -c;
+    });
+    rows.forEach(function (r) { body.appendChild(r); });
+    table.querySelectorAll("th[aria-sort]").forEach(function (th) {
+        var b = th.querySelector(".th-sort");
+        th.setAttribute("aria-sort", b && b.dataset.key === key ? (dir === "asc" ? "ascending" : "descending") : "none");
+    });
+}
+document.addEventListener("click", function (e) {
+    var btn = e.target.closest && e.target.closest(".th-sort");
+    if (!btn) return;
+    var table = btn.closest("table");
+    var same = table.dataset.sortKey === btn.dataset.key;
+    table.dataset.sortKey = btn.dataset.key;
+    table.dataset.sortDir = same && table.dataset.sortDir === "desc" ? "asc" : (same ? "desc" : (btn.dataset.kind === "text" ? "asc" : "desc"));
+    sortTable(table);
+});

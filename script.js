@@ -84,6 +84,24 @@ function showPromises(deal) {
             </tr>`;
     });
 
+    // Phones: one card per promise, Target and Reported side by side
+    document.getElementById("promise-cards").innerHTML = deal.promises.map(function (p) {
+        let verdict = getVerdict(p);
+        let actual = verdict === "Not disclosed" ? "No figure given"
+            : (p.actual !== null && p.actual !== undefined ? formatValue(p.actual, p.unit) : "Not checked yet");
+        let peer = "";
+        if (p.peer) {
+            let gap = p.ownChange - p.peer.change;
+            peer = `<p class="pc-peer">${gap >= 0 ? "+" : "−"}${Math.abs(gap).toFixed(1)} pts vs ${safeText(p.peer.name)}</p>`;
+        }
+        return `<div class="pcard">
+            <p class="pc-name">${safeText(p.name)}</p>
+            <div class="pc-two"><div class="pc-t"><small>Target</small><b>${formatTarget(p)}</b></div><div class="pc-r"><small>Reported</small><b>${actual}</b></div></div>
+            ${verdictBadge(verdict)}${peer}
+            ${p.note ? `<details class="pc-notes"><summary>Notes</summary><p>${safeText(p.note)}</p></details>` : ""}
+        </div>`;
+    }).join("") || `<p class="empty">No promises recorded yet.</p>`;
+
     document.getElementById("promises").innerHTML = rows ||
         `<tr><td colspan="5" class="empty">No promises recorded yet.</td></tr>`;
     document.getElementById("score").textContent =

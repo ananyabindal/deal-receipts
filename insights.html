@@ -20,8 +20,8 @@
     <link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
     <link rel="preload" href="fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=20261218h">
-    <script src="site.js?v=20261218h"></script>
+    <link rel="stylesheet" href="style.css?v=20261219b">
+    <script src="site.js?v=20261219b"></script>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -36,6 +36,7 @@
             </div>
         </header>
     </div>
+    <button class="fab-menu" id="fab-menu" type="button" aria-label="Open the menu" aria-controls="site-menu">Menu</button>
     <main id="main" class="wrap">
         <section class="page-head wide">
             <h1>What the receipts show</h1>
@@ -70,9 +71,10 @@
 
         <section class="section" aria-labelledby="sector-title">
             <h2 id="sector-title" style="margin-bottom:18px">By sector</h2>
-            <div class="table-wrap">
+            <div class="m-only barlist" id="sector-bars"></div>
+            <div class="table-wrap d-only">
                 <table class="data">
-                    <thead><tr><th scope="col">Sector</th><th scope="col">Deals</th><th scope="col">Promises</th><th scope="col">Reported after closing</th><th scope="col">Median stock vs VNQ</th></tr></thead>
+                    <thead><tr><th scope="col" aria-sort="none"><button class="th-sort" type="button" data-key="0" data-kind="text">Sector</button></th><th scope="col" aria-sort="none"><button class="th-sort" type="button" data-key="1" data-kind="num">Deals</button></th><th scope="col" aria-sort="none"><button class="th-sort" type="button" data-key="2" data-kind="num">Promises</button></th><th scope="col" aria-sort="none"><button class="th-sort" type="button" data-key="3" data-kind="num">Reported after closing</button></th><th scope="col" aria-sort="none"><button class="th-sort" type="button" data-key="4" data-kind="num">Median stock vs VNQ</button></th></tr></thead>
                     <tbody id="sector-rows"></tbody>
                 </table>
             </div>
@@ -80,9 +82,10 @@
 
         <section class="section" style="padding-top:0" aria-labelledby="all-title">
             <h2 id="all-title" style="margin-bottom:18px">Every deal</h2>
-            <div class="table-wrap">
+            <div class="m-only" id="deal-cards"></div>
+            <div class="table-wrap d-only">
                 <table class="data">
-                    <thead><tr><th scope="col">Deal</th><th scope="col">Closed</th><th scope="col">Promises</th><th scope="col">Reported</th><th scope="col">Stock vs VNQ</th></tr></thead>
+                    <thead><tr><th scope="col" aria-sort="none"><button class="th-sort" type="button" data-key="0" data-kind="text">Deal</button></th><th scope="col" aria-sort="none"><button class="th-sort" type="button" data-key="1" data-kind="num">Closed</button></th><th scope="col" aria-sort="none"><button class="th-sort" type="button" data-key="2" data-kind="num">Promises</button></th><th scope="col" aria-sort="none"><button class="th-sort" type="button" data-key="3" data-kind="num">Reported</button></th><th scope="col" aria-sort="none"><button class="th-sort" type="button" data-key="4" data-kind="num">Stock vs VNQ</button></th></tr></thead>
                     <tbody id="deal-rows"></tbody>
                 </table>
             </div>
@@ -101,12 +104,12 @@
             <span>For research and learning only, not investment advice.</span>
         </footer>
     </div>
-    <script src="config.js?v=20261218h"></script>
-    <script src="data.js?v=20261218h"></script>
-    <script src="data-more.js?v=20261218h"></script>
-    <script src="live.js?v=20261218h"></script>
-    <script src="stats.js?v=20261218h"></script>
-    <script src="insights.js?v=20261218h"></script>
-    <script src="glossary.js?v=20261218h"></script>
+    <script src="config.js?v=20261219b"></script>
+    <script src="data.js?v=20261219b"></script>
+    <script src="data-more.js?v=20261219b"></script>
+    <script src="live.js?v=20261219b"></script>
+    <script src="stats.js?v=20261219b"></script>
+    <script src="insights.js?v=20261219b"></script>
+    <script src="glossary.js?v=20261219b"></script>
 </body>
 </html>

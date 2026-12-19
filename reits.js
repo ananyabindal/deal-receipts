@@ -88,18 +88,20 @@ function shownReits() {
 }
 
 function drawList() {
+    drawPhoneList();
     document.getElementById("reit-rows").innerHTML = shownReits().map(function (r) {
         let q = quotes[r.ticker];
         let c = change(q);
         let i = reits.indexOf(r);
         return `<tr class="${r === selected ? "on" : ""}">
-            <td class="r-name"><button type="button" data-i="${i}" aria-controls="reit-card">${safeText(r.name)}</button>
+            <td class="r-name" data-v="${safeText(r.name)}"><button type="button" data-i="${i}" aria-controls="reit-card">${safeText(r.name)}</button>
                 <span class="deal-meta">${safeText(r.city)}${r.city === r.country ? "" : ", " + safeText(r.country)}</span></td>
-            <td data-label="What it owns">${safeText(r.owns)}</td>
+            <td data-label="What it owns" class="r-owns-cell" title="${safeText(r.owns)}">${safeText(r.owns)}</td>
             <td data-label="Share price">${money(q)}</td>
-            <td data-label="Past year"><span class="${c.cls}">${c.text}</span></td>
+            <td data-label="Past year" data-v="${q && q.change1y != null ? q.change1y : ""}"><span class="${c.cls}">${c.text}</span></td>
         </tr>`;
     }).join("");
+    sortTable(document.getElementById("reit-rows").closest("table"));
     document.querySelectorAll("#reit-rows button").forEach(function (b) {
         b.addEventListener("click", function () {
             select(reits[Number(b.dataset.i)], true);
@@ -107,9 +109,35 @@ function drawList() {
     });
 }
 
+// Phones: one line per REIT, tap to open what it owns
+function drawPhoneList() {
+    document.getElementById("reit-list").innerHTML = shownReits().map(function (r) {
+        let q = quotes[r.ticker];
+        let c = change(q);
+        return `<details class="rl-row">
+            <summary><span class="rl-l"><b>${safeText(r.name)}</b><small>${safeText(r.city)}${r.city === r.country ? "" : ", " + safeText(r.country)}</small></span>
+            <span class="rl-r">${money(q)}<small class="${c.cls}">${c.text}</small></span></summary>
+            <p>${safeText(r.owns)}</p>
+            <button class="btn ghost small" type="button" data-i="${reits.indexOf(r)}">Show on the globe</button>
+        </details>`;
+    }).join("");
+    document.querySelectorAll("#reit-list button[data-i]").forEach(function (b) {
+        b.addEventListener("click", function () { select(reits[Number(b.dataset.i)], true); });
+    });
+}
+
+function step(by) {
+    let list = shownReits();
+    let i = list.indexOf(selected);
+    select(list[(i + by + list.length) % list.length], false);
+}
+
 function select(r, fromList) {
     selected = r;
     drawCard();
+    let list = shownReits();
+    let at = list.indexOf(r);
+    document.getElementById("reit-pos").textContent = at < 0 ? "" : (at + 1) + " of " + list.length;
     drawList();
     updateGlobePoints();
     if (world) world.pointOfView({ lat: r.lat, lng: r.lng, altitude: 1.9 }, 900);
@@ -166,7 +194,7 @@ async function startGlobe() {
             .hexPolygonMargin(0.4)
             .pointLat("lat")
             .pointLng("lng")
-            .pointRadius(0.7)
+            .pointRadius(window.matchMedia("(pointer: coarse)").matches ? 1.6 : 0.7)
             .pointLabel(function (r) {
                 return `<div class="globe-label">${safeText(r.name)}</div>`;
             })
@@ -240,5 +268,8 @@ function loadGlobeWhenNear() {
 drawFilters();
 drawList();
 drawCard();
+document.getElementById("reit-prev").addEventListener("click", function () { step(-1); });
+document.getElementById("reit-next").addEventListener("click", function () { step(1); });
+document.getElementById("reit-pos").textContent = "1 of " + reits.length;
 loadGlobeWhenNear();
 loadQuotes();

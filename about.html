@@ -20,8 +20,8 @@
     <link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
     <link rel="preload" href="fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=20261218h">
-    <script src="site.js?v=20261218h"></script>
+    <link rel="stylesheet" href="style.css?v=20261219b">
+    <script src="site.js?v=20261219b"></script>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -36,6 +36,7 @@
             </div>
         </header>
     </div>
+    <button class="fab-menu" id="fab-menu" type="button" aria-label="Open the menu" aria-controls="site-menu">Menu</button>
     <main id="main" class="wrap">
         <section class="page-head center">
             <h1>How every deal is checked</h1>
@@ -111,6 +112,23 @@
             <div class="m-row"><h2>AI features</h2><div><p>Check a deal and the import tool use Gemini to draft promises from SEC filings. AI can make mistakes, so every extracted promise shows the sentence it came from. Nothing AI-drafted enters the curated dataset without being checked by hand.</p></div></div>
         </section>
 
+        <section class="section" id="faq" aria-labelledby="faq-title">
+            <div class="section-head center">
+                <h2 id="faq-title">New to this? Start here</h2>
+                <p class="sub">The questions people ask most, in plain words.</p>
+            </div>
+            <div class="faq">
+                <details><summary>What is a REIT?</summary><p>A real estate investment trust is a company that owns buildings that earn rent, like warehouses, apartments or cell towers, and trades on the stock market. Buying a share means owning a small slice of all of them. <a href="reits.html">More on REITs</a>.</p></details>
+                <details><summary>Why do mergers come with promises?</summary><p>A merger needs shareholders to vote yes. To win them over, the companies say what the deal will deliver: money saved by combining, and higher earnings per share. Those numbers go in the press release and the SEC filings, which makes them checkable later.</p></details>
+                <details><summary>What are synergies?</summary><p>Costs that disappear when two companies become one, like a second head office, board or set of systems. A promise of "$40 million in synergies" means the combined company expects to spend $40 million a year less than the two did apart.</p></details>
+                <details><summary>What are FFO and AFFO?</summary><p>The earnings measures REITs use instead of net income. FFO (funds from operations) adds back depreciation, since buildings usually don't lose value the way machines do. AFFO (adjusted FFO) also takes out the regular spending needed to keep the buildings rentable. Both are reported per share.</p></details>
+                <details><summary>Does "not reported" mean the promise failed?</summary><p>No. It means the company never published a number to check it against. The savings may well have happened, but nobody outside the company can confirm it. That gap is what this site is about.</p></details>
+                <details><summary>Why compare the stock with VNQ?</summary><p>VNQ is a fund that holds most US REITs. Comparing the buyer with it shows whether the merger left shareholders better off than simply owning the whole sector over the same period, dividends included.</p></details>
+                <details><summary>Where do the numbers come from?</summary><p>From the companies' own press releases, results and annual reports, filed with the SEC and linked on every deal. Stock returns come from Yahoo Finance. If you spot a mistake, <a href="#contact">send a note</a>.</p></details>
+                <details><summary>Is this investment advice?</summary><p>No. It's a research and learning project covering a small set of past deals. Read it as patterns, not predictions.</p></details>
+            </div>
+        </section>
+
         <section class="section" id="contact" aria-labelledby="contact-title">
             <div class="glass contact-card">
                 <div>
@@ -138,8 +156,8 @@
             <span>For research and learning only, not investment advice.</span>
         </footer>
     </div>
-    <script src="config.js?v=20261218h"></script>
-    <script src="glossary.js?v=20261218h"></script>
-    <script src="contact.js?v=20261218h"></script>
+    <script src="config.js?v=20261219b"></script>
+    <script src="glossary.js?v=20261219b"></script>
+    <script src="contact.js?v=20261219b"></script>
 </body>
 </html>

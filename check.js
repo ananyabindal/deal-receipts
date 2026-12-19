@@ -100,6 +100,7 @@ function showCheck(data, sourceUrl) {
     }
 
     let dollarCount = 0;
+    let cards = [];
     let rows = data.promises.map(function (p) {
         let kind = promiseKind(p);
         let r = rates[kind];
@@ -110,6 +111,12 @@ function showCheck(data, sourceUrl) {
         } else {
             history = `Company-wide earnings cleared <strong>${r.hit} of ${r.reported}</strong> past per-share targets, but ${r.specific === 0 ? "none was" : "only " + r.specific + " was"} reported as the merger's own result`;
         }
+        cards.push(`<div class="pcard">
+            <p class="pc-name">${safeText(p.name)}</p>
+            <div class="pc-two one"><div class="pc-t"><small>Target</small><b>${safeText(fmtTarget(p))}</b></div></div>
+            <p class="pc-history">${history}</p>
+            <details class="pc-notes"><summary>The sentence it came from</summary><p>"${safeText(p.quote)}"</p></details>
+        </div>`);
         return `
             <tr>
                 <td data-label="Promise">${safeText(p.name)}<span class="quote">"${safeText(p.quote)}"</span></td>
@@ -131,12 +138,13 @@ function showCheck(data, sourceUrl) {
             ${source}
             <p class="take"><strong>What history suggests:</strong> ${summary}</p>
         </section>
-        <div class="table-wrap">
+        <div class="table-wrap d-only">
             <table class="data">
                 <thead><tr><th>Promise</th><th>Target</th><th>How past promises like this played out</th></tr></thead>
                 <tbody>${rows}</tbody>
             </table>
         </div>
+        <div class="m-only promise-cards">${cards.join("")}</div>
         <p class="sub">Based on ${deals.length} past REIT mergers in this dataset. A small sample: read it as a pattern, not a prediction.</p>
     `;
 }

@@ -20,8 +20,8 @@
     <link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
     <link rel="preload" href="fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=20261218h">
-    <script src="site.js?v=20261218h"></script>
+    <link rel="stylesheet" href="style.css?v=20261219b">
+    <script src="site.js?v=20261219b"></script>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -36,6 +36,7 @@
             </div>
         </header>
     </div>
+    <button class="fab-menu" id="fab-menu" type="button" aria-label="Open the menu" aria-controls="site-menu">Menu</button>
     <main id="main" class="wrap">
         <section class="page-head">
             <h1>A quick guide to REITs</h1>
@@ -63,7 +64,14 @@
                     <p class="g-loading">Loading the globe…</p>
                     <p class="globe-hint" aria-hidden="true">Drag to spin</p>
                 </div>
-                <div class="reit-card glass" id="reit-card" aria-live="polite"></div>
+                <div class="reit-side">
+                    <div class="reit-card glass" id="reit-card" aria-live="polite"></div>
+                    <div class="reit-pager">
+                        <button class="btn ghost small" type="button" id="reit-prev">← Previous</button>
+                        <span id="reit-pos"></span>
+                        <button class="btn ghost small" type="button" id="reit-next">Next →</button>
+                    </div>
+                </div>
             </div>
         </section>
 
@@ -73,9 +81,10 @@
                 <p class="sub">A spread across sectors and countries, not a ranking. Prices are in each company's home currency and may be delayed.</p>
             </div>
             <div class="reit-filters" id="reit-filters" role="group" aria-label="Filter by region"></div>
-            <div class="table-wrap">
+            <div class="m-only reit-list" id="reit-list"></div>
+            <div class="table-wrap d-only">
                 <table class="data reit-table">
-                    <thead><tr><th scope="col">REIT</th><th scope="col">What it owns</th><th scope="col">Share price</th><th scope="col">Past year</th></tr></thead>
+                    <thead><tr><th scope="col" aria-sort="none"><button class="th-sort" type="button" data-key="0" data-kind="text">REIT</button></th><th scope="col">What it owns</th><th scope="col">Share price</th><th scope="col" aria-sort="none"><button class="th-sort" type="button" data-key="3" data-kind="num">Past year</button></th></tr></thead>
                     <tbody id="reit-rows"></tbody>
                 </table>
             </div>
@@ -88,10 +97,10 @@
             <span>For research and learning only, not investment advice.</span>
         </footer>
     </div>
-    <script src="config.js?v=20261218h"></script>
-    <script src="stats.js?v=20261218h"></script>
-    <script src="reits-data.js?v=20261218h"></script>
-    <script src="reits.js?v=20261218h"></script>
-    <script src="glossary.js?v=20261218h"></script>
+    <script src="config.js?v=20261219b"></script>
+    <script src="stats.js?v=20261219b"></script>
+    <script src="reits-data.js?v=20261219b"></script>
+    <script src="reits.js?v=20261219b"></script>
+    <script src="glossary.js?v=20261219b"></script>
 </body>
 </html>
