@@ -1320,7 +1320,19 @@ table.reit-table td.r-name .deal-meta { display: inline; margin-left: 6px; }
 .f-lbl { color: var(--soft); font-size: .92rem; line-height: 1.45; }
 .f-more { grid-column: 1 / -1; justify-self: center; font-size: .88rem; color: var(--muted); margin-top: 2px; }
 .f-more:hover { color: var(--text); }
-@media (max-width: 900px) { .findings { grid-template-columns: 1fr; } }
+.l-short { display: none; }
+@media (max-width: 900px) { .findings { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Phones: the three findings sit in one row, with short labels */
+@media (max-width: 760px) {
+    .hero { padding-bottom: 28px; }
+    .findings { gap: 8px; margin: 0 0 28px; }
+    .findings .f-tile { padding: 12px 8px; border-radius: 12px; gap: 4px; }
+    .f-num { font-size: 1.45rem; }
+    .f-lbl { font-size: .76rem; line-height: 1.3; }
+    .l-long { display: none; }
+    .l-short { display: inline; }
+    .f-more { font-size: .82rem; }
+}
 
 /* ---------- Why I built this: clickable timeline + story card ---------- */
 .life-wrap { justify-self: end; max-width: 330px; width: 100%; }
