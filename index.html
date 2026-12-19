@@ -20,8 +20,8 @@
     <link rel="icon" href="favicon-32.png?v=2" sizes="32x32" type="image/png">
     <link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
     <link rel="preload" href="fonts/newsreader-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="stylesheet" href="style.css?v=20261219c">
-    <script src="site.js?v=20261219c"></script>
+    <link rel="stylesheet" href="style.css?v=20261219d">
+    <script src="site.js?v=20261219d"></script>
 </head>
 <body>
     <a class="skip" href="#main">Skip to content</a>
@@ -153,12 +153,23 @@
                     <a class="btn ghost" href="about.html#contact">Send a note</a>
                 </div>
             </div>
-            <ol class="life" aria-label="Where this site looks in a deal's life">
-                <li class="p"><b>Announcement</b><span>Promises made, in public</span></li>
-                <li class="p"><b>Closing</b><span>The deal is done and attention moves on</span></li>
-                <li class="r"><b>Results, a year on</b><span>Where almost nobody looks</span></li>
-                <li class="r"><b>The receipt</b><span>What this site adds</span></li>
-            </ol>
+            <div class="life-wrap">
+                <p class="life-hint">Click a milestone to follow one real deal</p>
+                <ol class="life" aria-label="Where this site looks in a deal's life">
+                    <li class="p"><button type="button" data-step="0"><b>Announcement</b><span>Promises made, in public</span></button></li>
+                    <li class="p"><button type="button" data-step="1"><b>Closing</b><span>The deal is done and attention moves on</span></button></li>
+                    <li class="r"><button type="button" data-step="2"><b>Results, a year on</b><span>Where almost nobody looks</span></button></li>
+                    <li class="r"><button type="button" data-step="3"><b>The receipt</b><span>What this site adds</span></button></li>
+                </ol>
+            </div>
+            <div class="story" id="story" role="dialog" aria-modal="true" aria-labelledby="story-title" hidden>
+                <div class="story-card glass">
+                    <div class="story-top"><span id="story-title" class="story-step"></span><button type="button" class="story-close" id="story-close">Close</button></div>
+                    <div class="story-body" id="story-body" aria-live="polite"></div>
+                    <div class="story-bars" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+                    <div class="story-nav"><button type="button" class="btn ghost small" id="story-prev">← Previous</button><button type="button" class="btn ghost small" id="story-next">Next →</button></div>
+                </div>
+            </div>
         </section>
     </main>
     <div class="wrap">
@@ -167,11 +178,12 @@
             <span>For research and learning only, not investment advice.</span>
         </footer>
     </div>
-    <script src="config.js?v=20261219c"></script>
-    <script src="data.js?v=20261219c"></script>
-    <script src="data-more.js?v=20261219c"></script>
-    <script src="live.js?v=20261219c"></script>
-    <script src="stats.js?v=20261219c"></script>
-    <script src="home.js?v=20261219c"></script>
+    <script src="config.js?v=20261219d"></script>
+    <script src="data.js?v=20261219d"></script>
+    <script src="data-more.js?v=20261219d"></script>
+    <script src="live.js?v=20261219d"></script>
+    <script src="stats.js?v=20261219d"></script>
+    <script src="home.js?v=20261219d"></script>
+    <script src="story.js?v=20261219d"></script>
 </body>
 </html>

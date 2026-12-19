@@ -6,7 +6,9 @@
     var root = document.documentElement;
     try {
         var theme = localStorage.getItem("theme");
-        var text = localStorage.getItem("textSize");
+        // Larger text lasts for this visit only, so it never sticks around by accident
+        localStorage.removeItem("textSize");
+        var text = sessionStorage.getItem("textSize");
         if (theme === "light") root.setAttribute("data-theme", "light");
         if (text === "large") root.setAttribute("data-text", "large");
     } catch (error) {
@@ -60,10 +62,10 @@ document.addEventListener("DOMContentLoaded", function () {
             var large = root.getAttribute("data-text") === "large";
             if (large) {
                 root.removeAttribute("data-text");
-                saveSetting("textSize", "normal");
+                try { sessionStorage.setItem("textSize", "normal"); } catch (error) {}
             } else {
                 root.setAttribute("data-text", "large");
-                saveSetting("textSize", "large");
+                try { sessionStorage.setItem("textSize", "large"); } catch (error) {}
             }
             syncControls();
         });
