@@ -66,6 +66,22 @@ function statsAsOf() {
     return asOf;
 }
 
+// Readable link name for a deal: tracker?deal=healthpeak-physicians-realty-trust
+function dealSlug(deal) {
+    return (deal.acquirer + " " + deal.target).toLowerCase().replace(/&/g, "and").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+}
+
+function dealLink(i) {
+    return "tracker?deal=" + (deals[i] && !deals[i].custom ? dealSlug(deals[i]) : i);
+}
+
+// Turns ?deal= (a readable name, or an old number link) back into a position in the list
+function dealIndexFrom(value) {
+    if (value === null || value === undefined || value === "") return -1;
+    if (/^\d+$/.test(value)) return Number(value) < deals.length ? Number(value) : -1;
+    return deals.findIndex(function (d) { return dealSlug(d) === value; });
+}
+
 function stockGap(deal) {
     let r = dealReturns(deal);
     return r ? r.own - r.index : null;

@@ -129,6 +129,8 @@ function fillPicker() {
     document.getElementById("deal-picker").innerHTML = options;
 }
 
+let dealLinkInUse = false;
+
 function showSelectedDeal() {
     let choice = document.getElementById("deal-picker").value;
 
@@ -142,8 +144,11 @@ function showSelectedDeal() {
     document.getElementById("deal-view").style.display = "block";
     document.getElementById("new-deal-form").style.display = "none";
 
-    // Keep the address bar pointing at this deal, so the link can be shared
-    try { history.replaceState(null, "", "?deal=" + choice); } catch (error) {}
+    // Once someone has picked a deal, or arrived on a deal link, the address names it so the link can be shared.
+    // Opening Receipts from the menu keeps the address clean.
+    if (dealLinkInUse) {
+        try { history.replaceState(null, "", dealLink(Number(choice))); } catch (error) {}
+    }
 
     let deal = deals[Number(choice)];
     try { localStorage.setItem("lastDeal", choice); } catch (error) {}
@@ -379,12 +384,13 @@ async function start() {
     fillPicker();
 
     // Which deal to open: the link (tracker?deal=3) wins, then the last one viewed
-    let fromLink = new URLSearchParams(window.location.search).get("deal");
+    let fromLink = dealIndexFrom(new URLSearchParams(window.location.search).get("deal"));
     let last = null;
     try { last = localStorage.getItem("lastDeal"); } catch (error) {}
-    let pick = fromLink !== null ? fromLink : last;
-    if (pick !== null && /^\d+$/.test(pick) && Number(pick) < deals.length) {
-        document.getElementById("deal-picker").value = pick;
+    let pick = fromLink >= 0 ? fromLink : dealIndexFrom(last);
+    dealLinkInUse = fromLink >= 0;
+    if (pick >= 0) {
+        document.getElementById("deal-picker").value = String(pick);
     }
     showSelectedDeal();
 

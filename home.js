@@ -111,7 +111,7 @@ function drawDeals() {
         let extra = collapsed && n >= FIRST_FEW && !picked.includes(item.i);
         return `<tr${extra ? ' class="extra"' : ""}>
             <td class="deal-name">
-                <a href="tracker?deal=${i}">${name}</a>
+                <a href="${dealLink(i)}">${name}</a>
                 <span class="deal-meta">${safeText(d.sector || "Other")}, closed ${shortDate(d.closed)}</span>
                 ${d.summary ? `<span class="deal-summary">${safeText(d.summary)}</span>` : ""}
             </td>

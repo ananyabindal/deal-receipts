@@ -119,7 +119,7 @@ function drawInsights() {
         let gText = gap === null ? "N/A" : (gap >= 0 ? "+" : "") + gap.toFixed(1) + " pts";
         let gClass = gap === null ? "" : (gap >= 0 ? "up" : "down");
         return `<tr>
-            <td data-label="Deal"><a href="tracker?deal=${i}">${safeText(deal.acquirer)} + ${safeText(deal.target)}</a></td>
+            <td data-label="Deal"><a href="${dealLink(i)}">${safeText(deal.acquirer)} + ${safeText(deal.target)}</a></td>
             <td data-label="Closed" data-v="${Date.parse(deal.closed) || 0}">${safeText(deal.closed)}</td>
             <td data-label="Promises">${checked}</td>
             <td data-label="Reported" data-v="${checked ? reported / checked : 0}">${cellBar(reported, checked)}</td>
@@ -138,7 +138,7 @@ function drawInsights() {
         });
         let gap = stockGap(deal);
         let gText = gap === null ? "N/A" : (gap >= 0 ? "+" : "−") + Math.abs(gap).toFixed(1) + " pts";
-        return `<a class="kv-card" href="tracker?deal=${i}">
+        return `<a class="kv-card" href="${dealLink(i)}">
             <span class="kv-title">${safeText(deal.acquirer)} + ${safeText(deal.target)}</span>
             <span class="kv-grid">
                 <span><small>Closed</small>${safeText(deal.closed)}</span>
@@ -206,7 +206,7 @@ function drawGapChart() {
             let side = r.gap >= 0 ? "up" : "down";
             let name = safeText(r.deal.acquirer) + " + " + safeText(r.deal.target);
             let detail = `Buyer ${signed(r.own)}%, VNQ ${signed(r.index)}% since closing`;
-            return heading + `<a class="gc-row ${side}" href="tracker?deal=${r.i}" aria-label="${name}: ${signed(r.gap)} points vs VNQ. ${detail}">
+            return heading + `<a class="gc-row ${side}" href="${dealLink(r.i)}" aria-label="${name}: ${signed(r.gap)} points vs VNQ. ${detail}">
                 <span class="gc-name">${name}</span>
                 <span class="gc-track">
                     <span class="gc-bar" style="--w:${share};--i:${n}"></span>

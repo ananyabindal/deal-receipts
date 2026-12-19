@@ -28,7 +28,7 @@
             html: `<p class="story-stamp"><span aria-hidden="true">✓</span> Confirmed</p>
                    <p class="story-big">Promised $40M, reported $50M</p>
                    <p class="story-text">One of only three promises on this site confirmed in the company's own words.</p>
-                   <a class="btn primary small" href="tracker?deal=6">Open the full receipt</a>`
+                   <a class="btn primary small" href="tracker?deal=healthpeak-physicians-realty-trust">Open the full receipt</a>`
         }
     ];
     const STAY = 5200; // ms each card stays before moving on
