@@ -202,7 +202,7 @@ function pickRecentDeal() {
 
 loadRecentDeals();
 
-// Arriving from the watchlist or homepage (check.html?a=...&b=...&since=...): search straight away
+// Arriving from the watchlist or homepage (check?a=...&b=...&since=...): search straight away
 (function () {
     let params = new URLSearchParams(window.location.search);
     if (params.get("a") && params.get("b")) {

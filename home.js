@@ -111,7 +111,7 @@ function drawDeals() {
         let extra = collapsed && n >= FIRST_FEW && !picked.includes(item.i);
         return `<tr${extra ? ' class="extra"' : ""}>
             <td class="deal-name">
-                <a href="tracker.html?deal=${i}">${name}</a>
+                <a href="tracker?deal=${i}">${name}</a>
                 <span class="deal-meta">${safeText(d.sector || "Other")}, closed ${shortDate(d.closed)}</span>
                 ${d.summary ? `<span class="deal-summary">${safeText(d.summary)}</span>` : ""}
             </td>
@@ -160,7 +160,7 @@ function drawCompareBar() {
         document.getElementById("compare-text").textContent = names[0] + " vs " + names[1];
         go.removeAttribute("aria-disabled");
         go.style.opacity = "";
-        go.href = "compare.html?a=" + picked[0] + "&b=" + picked[1];
+        go.href = "compare?a=" + picked[0] + "&b=" + picked[1];
     }
 }
 
@@ -175,11 +175,11 @@ async function loadWatchTeaser() {
         let data = await response.json();
         if (!response.ok || !data.deals || data.deals.length === 0) throw new Error("none");
         box.innerHTML = data.deals.slice(0, 3).map(function (d) {
-            let link = "check.html?a=" + encodeURIComponent(d.a) + "&b=" + encodeURIComponent(d.b) + "&since=" + d.date;
+            let link = "check?a=" + encodeURIComponent(d.a) + "&b=" + encodeURIComponent(d.b) + "&since=" + d.date;
             return `<li><div><div class="w-name">${safeText(d.a)} &amp; ${safeText(d.b)}</div><div class="w-meta">First merger filing ${shortDate(d.date)}</div></div><a class="btn ghost small" href="${link}">Check its promises</a></li>`;
         }).join("");
     } catch (error) {
-        box.innerHTML = `<li class="w-meta">Recent mergers can't be loaded right now. <a href="watchlist.html">Try the watchlist page</a>.</li>`;
+        box.innerHTML = `<li class="w-meta">Recent mergers can't be loaded right now. <a href="watchlist">Try the watchlist page</a>.</li>`;
     }
 }
 

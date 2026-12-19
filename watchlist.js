@@ -18,7 +18,7 @@ async function loadWatchlist() {
         let data = await response.json();
         if (!response.ok || !data.deals || data.deals.length === 0) throw new Error("none");
         box.innerHTML = data.deals.map(function (d) {
-            let link = "check.html?a=" + encodeURIComponent(d.a) + "&b=" + encodeURIComponent(d.b) + "&since=" + d.date;
+            let link = "check?a=" + encodeURIComponent(d.a) + "&b=" + encodeURIComponent(d.b) + "&since=" + d.date;
             return `<li>
                 <div>
                     <div class="w-name">${safe(d.a)} &amp; ${safe(d.b)}</div>
@@ -28,7 +28,7 @@ async function loadWatchlist() {
             </li>`;
         }).join("");
     } catch (error) {
-        box.innerHTML = `<li class="w-meta">Recent mergers can't be loaded right now. You can still <a href="check.html">search for any deal</a>.</li>`;
+        box.innerHTML = `<li class="w-meta">Recent mergers can't be loaded right now. You can still <a href="check">search for any deal</a>.</li>`;
     }
 }
 

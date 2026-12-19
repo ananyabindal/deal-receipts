@@ -378,7 +378,7 @@ async function start() {
     loadCustomDeals();
     fillPicker();
 
-    // Which deal to open: the link (tracker.html?deal=3) wins, then the last one viewed
+    // Which deal to open: the link (tracker?deal=3) wins, then the last one viewed
     let fromLink = new URLSearchParams(window.location.search).get("deal");
     let last = null;
     try { last = localStorage.getItem("lastDeal"); } catch (error) {}

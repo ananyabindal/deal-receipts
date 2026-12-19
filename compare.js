@@ -1,4 +1,4 @@
-// Compare two deals side by side. The link holds the choice: compare.html?a=0&b=6
+// Compare two deals side by side. The link holds the choice: compare?a=0&b=6
 
 function fillComparePickers(a, b) {
     ["cmp-a", "cmp-b"].forEach(function (id, n) {
@@ -17,7 +17,7 @@ function compareColumn(deal, i) {
         return `<li><span class="p-name">${safeText(p.name)}: ${safeText(fmtTarget(p))}</span>${verdictBadge(statsVerdict(p))}</li>`;
     }).join("");
     return `<article class="glass cmp-col">
-        <h2><a href="tracker.html?deal=${i}" style="text-decoration:none">${safeText(deal.acquirer)} + ${safeText(deal.target)}</a></h2>
+        <h2><a href="tracker?deal=${i}" style="text-decoration:none">${safeText(deal.acquirer)} + ${safeText(deal.target)}</a></h2>
         <p class="deal-meta">${safeText(deal.sector || "Other")}, closed ${safeText(deal.closed)}</p>
         ${deal.summary ? `<p class="summary-line">${safeText(deal.summary)}</p>` : ""}
         <div class="tally">${countBadges(dealCounts(deal))}</div>
