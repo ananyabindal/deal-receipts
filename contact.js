@@ -21,7 +21,7 @@
         try {
             // Netlify Forms takes a normal form post at the site root. "no-cors" because the
             // GitHub copy of the site posts to the Netlify address; the answer can't be read, only sent.
-            await fetch((API_BASE || "") + "/", {
+            await fetch((API_BASE || "") + "/forms/contact.html", {
                 method: "POST",
                 mode: "no-cors",
                 headers: { "Content-Type": "application/x-www-form-urlencoded" },

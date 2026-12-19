@@ -41,6 +41,9 @@ function dealReturns(deal) {
     if (deal.totalReturn) {
         return { own: deal.totalReturn.own, index: deal.totalReturn.index, kind: "total" };
     }
+    if (deal.totalSnapshot) {
+        return { own: deal.totalSnapshot.own, index: deal.totalSnapshot.index, kind: "total", asOf: deal.totalSnapshot.asOf };
+    }
     let perf = deal.performance;
     if (!perf) return null;
     return {
@@ -109,7 +112,7 @@ function fmtTarget(p) {
     return fmtValue(p.low, p.unit) + " to " + fmtValue(p.high, p.unit);
 }
 
-// ---------- Status labels: an icon and words, so colour is never the only signal ----------
+// ---------- Status labels: an icon and words, so color is never the only signal ----------
 const STATUS = {
     confirmed:   { cls: "ok",      icon: "✓", one: "Confirmed",          many: "confirmed" },
     companyWide: { cls: "partial", icon: "≈", one: "Company-wide only",  many: "company-wide only" },

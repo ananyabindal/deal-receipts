@@ -216,3 +216,26 @@ deals.push(
         ]
     }
 );
+
+// Saved total returns (dividends included) from the live lookup, so first paint matches what the
+// live numbers will say. Live figures replace these as soon as they load. Update when refreshing data.
+const TOTAL_SNAPSHOT_DATE = "December 18, 2026";
+const TOTAL_SNAPSHOT = {
+    "Prologis+Duke Realty": [41.1, 38.4],
+    "Realty Income+Spirit Realty Capital": [22.0, 25.0],
+    "Extra Space Storage+Life Storage": [22.9, 27.1],
+    "Realty Income+VEREIT": [10.4, 6.4],
+    "Kimco Realty+Weingarten Realty": [51.5, 10.5],
+    "Prologis+Liberty Property Trust": [68.1, 30.1],
+    "Healthpeak+Physicians Realty Trust": [41.2, 23.2],
+    "Kite Realty+Retail Properties of America": [43.2, 6.9],
+    "Regency Centers+Urstadt Biddle": [36.6, 35.5],
+    "Kimco Realty+RPT Realty": [33.1, 19.7],
+    "Independence Realty Trust+Steadfast Apartment REIT": [-23.9, 4.2],
+    "Global Net Lease+Necessity Retail REIT": [-19.1, 33.7],
+    "Healthcare Realty+Healthcare Trust of America": [9.9, 20.8]
+};
+deals.forEach(function (deal) {
+    let s = TOTAL_SNAPSHOT[deal.acquirer + "+" + deal.target];
+    if (s) deal.totalSnapshot = { own: s[0], index: s[1], asOf: TOTAL_SNAPSHOT_DATE };
+});

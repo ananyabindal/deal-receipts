@@ -75,6 +75,7 @@ document.addEventListener("DOMContentLoaded", function () {
             var bar = document.querySelector(".topbar");
             var open = bar.classList.toggle("open");
             menuBtn.setAttribute("aria-expanded", open ? "true" : "false");
+            menuBtn.textContent = open ? "Close" : "Menu";
         });
     }
 
@@ -94,7 +95,7 @@ function setUpHeader() {
         var bar = header.querySelector(".topbar");
         bar.classList.add("open");
         var btn = document.getElementById("menu-btn");
-        if (btn) btn.setAttribute("aria-expanded", "true");
+        if (btn) { btn.setAttribute("aria-expanded", "true"); btn.textContent = "Close"; }
         var first = header.querySelector(".menu a");
         if (first) first.focus({ preventScroll: true });
     });

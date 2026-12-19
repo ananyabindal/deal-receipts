@@ -11,7 +11,25 @@ function cleanName(raw) {
     if (name === name.toUpperCase()) {
         name = name.toLowerCase().replace(/\b[a-z]/g, (c) => c.toUpperCase());
     }
+    // EDGAR stores names in capitals, so restore the way companies actually write theirs
+    for (const [wrong, right] of NAME_FIXES) name = name.replace(new RegExp("\\b" + wrong + "\\b", "g"), right);
     return name;
+}
+
+const NAME_FIXES = [
+    ["Avalonbay", "AvalonBay"], ["Potlatchdeltic", "PotlatchDeltic"], ["Cubesmart", "CubeSmart"], ["Smartstop", "SmartStop"],
+    ["Inventrust", "InvenTrust"], ["Nexpoint", "NexPoint"], ["Eastgroup", "EastGroup"], ["Caretrust", "CareTrust"],
+    ["Diamondrock", "DiamondRock"], ["Netstreit", "NETSTREIT"], ["Lxp", "LXP"], ["Vici", "VICI"], ["Tpg", "TPG"],
+    ["Reit", "REIT"], ["Sl Green", "SL Green"], ["Cto", "CTO"], ["Ps Business Parks", "PS Business Parks"],
+    ["Phillips Edison & Co", "Phillips Edison & Company"], ["Ellington", "Ellington"], ["Nnn", "NNN"], ["Epr", "EPR"],
+    ["Gaming And Leisure", "Gaming and Leisure"], ["Of America", "of America"], ["Mcgrath", "McGrath"]
+];
+
+// Only REIT-to-REIT deals: both companies must file as REITs (SIC 6798), and no fund vehicles
+function bothAreReits(s, names) {
+    const sics = (s.sics || []).map(String);
+    if (sics.length && !sics.every((x) => x === "6798")) return false;
+    return !names.some((n) => /\b(BDC|Fund)\b/i.test(n));
 }
 
 const handler = async () => {
@@ -41,6 +59,7 @@ const handler = async () => {
             const ciks = s.ciks || [];
             const names = s.display_names || [];
             if (ciks.length !== 2 || names.length !== 2) continue;
+            if (!bothAreReits(s, names)) continue;
 
             const key = ciks.slice().sort().join("+");
             if (!deals[key]) {

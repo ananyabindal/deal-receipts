@@ -1298,3 +1298,24 @@ table.reit-table td.r-name .deal-meta { display: inline; margin-left: 6px; }
 .faq summary::after { content: "+"; color: var(--promise); font-family: "Geist", sans-serif; }
 .faq details[open] summary::after { content: "−"; }
 .faq p { color: var(--soft); margin-top: 10px; line-height: 1.7; max-width: 72ch; }
+
+/* Check a deal: the announcement on top */
+.edgar-hit.pick { border-color: color-mix(in srgb, var(--promise) 55%, transparent); background: color-mix(in srgb, var(--promise) 7%, transparent); }
+.pick-tag { display: inline-block; font-size: .78rem; font-weight: 600; color: var(--promise); border: 1px solid color-mix(in srgb, var(--promise) 55%, transparent); border-radius: 999px; padding: 2px 10px; margin-bottom: 6px; }
+.more-hits { margin-top: 12px; }
+.more-hits summary { cursor: pointer; color: var(--muted); font-size: .92rem; padding: 6px 0; }
+
+/* Phones: one Menu button only. The floating one opens the menu; the header button appears as "Close" while it is open. */
+@media (max-width: 760px) {
+    #menu-btn { display: none; }
+    .topbar.open #menu-btn { display: inline-flex; }
+}
+
+/* Homepage: key findings strip */
+.findings { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 14px; align-items: stretch; margin: 6px 0 40px; }
+.f-tile { border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; background: color-mix(in srgb, var(--raised) 40%, transparent); display: flex; flex-direction: column; gap: 6px; }
+.f-num { font-family: "Newsreader", Georgia, serif; font-size: 2.1rem; font-weight: 600; line-height: 1; color: var(--promise); }
+.f-num.ok { color: var(--ok); }
+.f-lbl { color: var(--soft); font-size: .92rem; line-height: 1.45; }
+.f-more { align-self: center; white-space: nowrap; padding: 0 6px; }
+@media (max-width: 900px) { .findings { grid-template-columns: 1fr; } .f-more { justify-self: start; } }

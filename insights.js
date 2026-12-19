@@ -5,9 +5,11 @@ function drawInsights() {
     let specificTotal = rates.dollar.specific + rates.pershare.specific;
     // Numbers only (nothing typed by a visitor), so innerHTML is safe here.
     // Pink = promises, blue = reported, same as the homepage.
+    let confirmedTotal = 0;
+    deals.forEach(function (deal) { confirmedTotal += dealCounts(deal).confirmed; });
     document.getElementById("insight-intro").innerHTML =
         "Across " + deals.length + " REIT mergers, <span class=\"mark\">" + promiseTotal + " promises</span> were checked, and only <span class=\"mark ok\">" + specificTotal +
-        (specificTotal === 1 ? " was" : " were") + " ever reported</span> as the merger's own result. Reported earnings cleared " + rates.pershare.hit + " of " +
+        (specificTotal === 1 ? " was" : " were") + " ever reported</span> as the merger's own result: " + confirmedTotal + " confirmed and " + (specificTotal - confirmedTotal) + " missed. Reported earnings cleared " + rates.pershare.hit + " of " +
         rates.pershare.reported + " per-share targets, but that growth includes the market and other deals. Only " +
         pct(rates.dollar.reported, rates.dollar.total) + "% of dollar targets were reported at all.";
 

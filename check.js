@@ -26,23 +26,36 @@ async function searchEdgar(since) {
             return;
         }
 
-        setStatus("Pick the press release that announced the deal:");
-        box.innerHTML = edgarResults.map(function (r, i) {
+        // The announcement is almost always the first press release filed (exhibit 99.1 on the earliest date).
+        // Put it on top, labelled, and tuck the follow-up filings away.
+        let order = edgarResults.map(function (r, i) { return i; });
+        let earliest = edgarResults.reduce(function (m, r) { return r.date && r.date < m ? r.date : m; }, "9999");
+        let pick = order.filter(function (i) { return edgarResults[i].date === earliest; })
+            .sort(function (x, y) { return (edgarResults[x].exhibit === "EX-99.1" ? 0 : 1) - (edgarResults[y].exhibit === "EX-99.1" ? 0 : 1); })[0];
+        let rest = order.filter(function (i) { return i !== pick; });
+
+        function hitHtml(i, isPick) {
+            let r = edgarResults[i];
             let description = r.description ? `<span class="hit-meta">${safeText(r.description)}</span>` : "";
             return `
-                <div class="edgar-hit">
+                <div class="edgar-hit${isPick ? " pick" : ""}">
                     <div>
+                        ${isPick ? '<span class="pick-tag">The announcement</span>' : ""}
                         <strong>${safeText(r.company)}</strong>
-                        <span class="hit-meta">${safeText(r.date)} · FORM ${safeText(r.form)} · ${safeText(r.exhibit)}</span>
+                        <span class="hit-meta">Filed ${safeText(r.date)} (${safeText(r.form)}, ${safeText(r.exhibit)})</span>
                         ${description}
                     </div>
                     <div class="hit-actions">
-                        <a href="${safeText(r.url)}" target="_blank">Open</a>
-                        <button onclick="checkFiling(${i}, this)">Check it</button>
+                        <a href="${safeText(r.url)}" target="_blank" rel="noopener">Open</a>
+                        <button onclick="checkFiling(${i}, this)">${isPick ? "Read the promises" : "Check this one"}</button>
                     </div>
-                </div>
-            `;
-        }).join("");
+                </div>`;
+        }
+
+        setStatus("This looks like the press release that announced the deal:");
+        box.innerHTML = hitHtml(pick, true) + (rest.length
+            ? `<details class="more-hits"><summary>Other filings about this deal (${rest.length})</summary>${rest.map(function (i) { return hitHtml(i, false); }).join("")}</details>`
+            : "");
     } catch (error) {
         setStatus(error.message);
     }

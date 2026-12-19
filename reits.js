@@ -221,7 +221,7 @@ async function startGlobe() {
         window.addEventListener("resize", function () {
             world.width(stage.clientWidth).height(stage.clientHeight);
         });
-        // Recolour when the light-mode switch changes
+        // Recolor when the light-mode switch changes
         new MutationObserver(paintGlobe).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
     } catch (error) {
         console.log("Globe unavailable:", error.message);

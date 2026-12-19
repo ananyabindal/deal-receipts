@@ -48,7 +48,7 @@ function showDeal(deal) {
         ${deal.summary ? `<p class="summary-line">${safeText(deal.summary)}</p>` : ""}
         ${deal.take ? `<p class="take"><strong>My take:</strong> ${takeHtml(deal)}</p>` : ""}
         <div class="tally">${countBadges(dealCounts(deal))}</div>
-        <p class="facts">${safeText(facts.join(" "))}</p>
+        <p class="facts">${safeText(facts.join(" "))} <span id="deal-updated"></span></p>
         ${sources ? `<div class="sources">${sources}</div>` : ""}
     `;
 }
@@ -209,15 +209,19 @@ function comparePerformance() {
 
 function showPerformance(deal) {
     let perf = deal.performance;
-    if (perf || deal.totalReturn) {
+    let totals = deal.totalReturn || deal.totalSnapshot || null;
+    if (perf || totals) {
         perf = perf || { priceClose: "", priceNow: "", indexClose: "", indexNow: "", asOf: "" };
         document.getElementById("price-close").value = perf.priceClose;
         document.getElementById("price-now").value = perf.priceNow;
         document.getElementById("index-close").value = perf.indexClose;
         document.getElementById("index-now").value = perf.indexNow;
-        drawPerformance(deal.acquirer, perf.priceClose, perf.priceNow, perf.indexClose, perf.indexNow, perf.asOf, deal.totalReturn || null);
+        drawPerformance(deal.acquirer, perf.priceClose, perf.priceNow, perf.indexClose, perf.indexNow, perf.asOf, totals);
+        let asOfText = deal.totalReturn ? (perf.asOf || "today") : (deal.totalSnapshot ? deal.totalSnapshot.asOf : perf.asOf);
         let asof = document.getElementById("prices-asof");
-        if (asof) asof.textContent = perf.asOf;
+        if (asof) asof.textContent = asOfText;
+        let upd = document.getElementById("deal-updated");
+        if (upd) upd.textContent = "Stock figures updated " + asOfText + ".";
     } else {
         ["price-close", "price-now", "index-close", "index-now"].forEach(function (id) {
             document.getElementById(id).value = "";

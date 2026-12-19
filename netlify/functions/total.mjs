@@ -44,7 +44,11 @@ const handler = async (request) => {
     });
 
     const out = {};
-    await Promise.all(Object.keys(bySymbol).map(async (symbol) => {
+    // A few symbols at a time: Yahoo refuses bursts of parallel requests
+    const symbols = Object.keys(bySymbol);
+    const batches = [];
+    for (let i = 0; i < symbols.length; i += 3) batches.push(symbols.slice(i, i + 3));
+    for (const batch of batches) await Promise.all(batch.map(async (symbol) => {
         const starts = bySymbol[symbol].map((d) => Math.floor(Date.parse(d + "T00:00:00Z") / 1000));
         const chart = await fetchAdjusted(symbol, Math.min(...starts));
         if (!chart) return;
@@ -67,9 +71,12 @@ const handler = async (request) => {
         });
     }));
 
-    // Changes daily, so let Netlify reuse an answer for six hours at most
+    // Only cache a complete answer; a partial one (Yahoo hiccup) is retried on the next visit
+    const complete = items.every((item) => out[item]);
     return Response.json(out, {
-        headers: { "Cache-Control": "public, max-age=1800", "Netlify-CDN-Cache-Control": "public, s-maxage=21600" }
+        headers: complete
+            ? { "Cache-Control": "public, max-age=1800", "Netlify-CDN-Cache-Control": "public, s-maxage=21600" }
+            : { "Cache-Control": "no-store", "Netlify-CDN-Cache-Control": "no-store" }
     });
 };
 

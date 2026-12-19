@@ -20,6 +20,8 @@ function numberWord(n) {
     return n < words.length ? words[n] : String(n);
 }
 
+function set0(id, v) { let el = document.getElementById(id); if (el) el.textContent = v; }
+
 function drawHeadline() {
     let promiseCount = 0;
     let confirmed = 0;
@@ -31,6 +33,14 @@ function drawHeadline() {
     document.getElementById("n-deals").textContent = deals.length;
     document.getElementById("n-promises").textContent = promiseCount;
     document.getElementById("n-confirmed").textContent = "only " + numberWord(confirmed) + (confirmed === 1 ? " was" : " were");
+
+    // Key findings strip under the hero
+    let rates = baseRates(deals);
+    set0("kf-dollar", Math.round(100 - pct(rates.dollar.reported, rates.dollar.total)) + "%");
+    set0("kf-confirmed", confirmed + " of " + promiseCount);
+    let returns = deals.map(dealReturns).filter(Boolean);
+    let beat = returns.filter(function (r) { return r.own > r.index; }).length;
+    set0("kf-beat", beat + " of " + returns.length);
 
     // The receipt card in "Why I built this"
     let peers = 0;
