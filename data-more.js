@@ -188,7 +188,7 @@ deals.push(
         exchangeRatio: "0.670 GNL shares per RTL share",
         source: "https://prnewswire.com/news-releases/global-net-lease-and-the-necessity-retail-reit-to-merge-creating-sector-leading-diversified-net-lease-reit-301832891.html",
         resultsSource: "https://www.sec.gov/Archives/edgar/data/1526113/000152611325000005/ex991-gnlearningsrelease12.htm",
-        take: "The only deal here with both a confirmed promise and a missed one. GNL named its savings number and beat it, though most of the $75M came from ending its external management contract, which was part of the same deal. The per-share forecast went the other way: Q4 2023 AFFO was $0.31 against the $0.42 promised.",
+        take: "The only deal here with both a confirmed promise and a missed one. GNL named its savings number and beat it, though most of the $75M came from ending its external management contract, which was part of the same deal. The per-share forecast went the other way: Q4 2023 AFFO was $0.31 against the $0.42 promised. It's also the weakest stock here by a wide margin: GNL fell about 19% after closing while the REIT index rose about 34%. That stretch includes the dividend cut GNL announced in February 2024, down to $1.10 a year.",
         takeKey: "Q4 2023 AFFO was $0.31 against the $0.42 promised",
         promises: [
             { name: "Cost synergies and internalization savings", low: 75, high: 75, unit: "$M", actual: 85, mergerSpecific: true, note: "FY2024 results: 'Exceeded projected cost synergies, reaching $85.0 million versus the expected $75.0 million.' The $75M target was ~$21M from the merger plus ~$54M from internalizing management" },

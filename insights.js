@@ -59,7 +59,7 @@ function drawInsights() {
         : `<div class="eq-tile"><div class="lbl">Beat the REIT index</div><div class="big">${beat} of ${gaps.length}</div><div class="note">buyers' stocks since closing</div></div>
            <div class="eq-tile"><div class="lbl">Median buyer vs VNQ</div><div class="big no-gloss ${med >= 0 ? "up" : "down"}">${medText}</div><div class="note">half did better, half worse</div></div>
            <div class="eq-tile"><div class="lbl">Measured as</div><div class="big" style="font-size:1.35rem;line-height:1.25">${total ? "Total return" : "Price return"}</div><div class="note">${total ? "share price plus dividends" : "share price only, dividends left out"}</div></div>`;
-    document.getElementById("prices-asof").innerText = asOf || "n/a";
+    document.getElementById("prices-asof").innerText = statsAsOf() || "n/a";
 
     drawGapChart();
 

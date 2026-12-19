@@ -35,9 +35,7 @@ function drawCompare() {
     let b = Number(document.getElementById("cmp-b").value);
     document.getElementById("cmp-grid").innerHTML = compareColumn(deals[a], a) + compareColumn(deals[b], b);
     try { history.replaceState(null, "", "?a=" + a + "&b=" + b); } catch (error) {}
-    let asOf = "";
-    deals.forEach(function (d) { if (d.performance && d.performance.asOf) asOf = d.performance.asOf; });
-    document.getElementById("prices-asof").textContent = asOf;
+    document.getElementById("prices-asof").textContent = statsAsOf();
 }
 
 (function () {

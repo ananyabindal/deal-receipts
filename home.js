@@ -165,9 +165,7 @@ function drawCompareBar() {
 }
 
 function drawPricesDate() {
-    let asOf = "";
-    deals.forEach(function (d) { if (d.performance && d.performance.asOf) asOf = d.performance.asOf; });
-    document.getElementById("prices-asof").textContent = asOf;
+    document.getElementById("prices-asof").textContent = statsAsOf();
 }
 
 async function loadWatchTeaser() {

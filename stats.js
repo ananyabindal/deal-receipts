@@ -53,6 +53,19 @@ function dealReturns(deal) {
     };
 }
 
+// The date the stock figures on screen are from, so every footer matches the receipts
+function statsAsOf() {
+    let live = deals.some(function (d) { return d.totalReturn; });
+    if (live) {
+        let dated = deals.find(function (d) { return d.totalReturn && d.performance && d.performance.asOf; });
+        return dated ? dated.performance.asOf : new Date().toLocaleDateString("en-US", { month: "long", day: "numeric", year: "numeric", timeZone: "America/New_York" });
+    }
+    if (deals.some(function (d) { return d.totalSnapshot; }) && typeof TOTAL_SNAPSHOT_DATE !== "undefined") return TOTAL_SNAPSHOT_DATE;
+    let asOf = "";
+    deals.forEach(function (d) { if (d.performance && d.performance.asOf) asOf = d.performance.asOf; });
+    return asOf;
+}
+
 function stockGap(deal) {
     let r = dealReturns(deal);
     return r ? r.own - r.index : null;
